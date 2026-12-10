@@ -14,18 +14,18 @@
   const LS_VISITOR_KEY = 'rag-visitor-info';
 
   const ALL_PROMPTS = [
-    "What is RiceAgent Pro?",
-    "What are Ganesh's core skills?",
-    "Tell me about a time you failed",
-    "What is Ganesh's 5-year vision?",
-    "What hackathons has Ganesh done?",
-    "Explain Ganesh's engineering philosophy",
-    "What is ExecuCode?",
-    "What tech stack does Ganesh use?",
-    "Why should I hire Ganesh?",
-    "What is The Linear Paradigm?",
-    "Tell me about Spectra-Shield",
-    "What is Ganesh's background?"
+    "Tell me about PralayNetra (SIH 2026)",
+    "How does PRAMANA v2.0 score contributions?",
+    "Explain Sutradhara & Microsoft Agent League",
+    "What did Ganesh find in the ICCCT2027 Wi-Fi study?",
+    "Walk through Team TRIVOK & Live-in-Labs fieldwork",
+    "What is RiceAgent Pro v8.0.0?",
+    "Tell me about VibeCast (Kaggle AI Agents)",
+    "How does CoRide protect student PNR privacy?",
+    "What is Ganesh's Sem 5 CGPA & Amazon MLSS background?",
+    "Explain the Swasti Parivartan backend internship",
+    "Tell me about STM32 bare-metal radar hardware",
+    "How does this Hybrid RAG AI Twin work?"
   ];
 
   // Shuffle and pick 4 random prompts each time
@@ -51,19 +51,18 @@
     briefcase: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
     // Professional mini-icons for quick-reply chips
     rocket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>`,
+    stop: `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`,
     phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>`,
     linkedin: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>`,
   };
 
   // ---- CONTEXTUAL FOLLOW-UP SUGGESTIONS ----
   const FOLLOW_UP_MAP = [
-    { keywords: ['project', 'riceagent', 'execucode', 'spectra', 'flip', 'hackathon', 'built', 'repo'], prompts: ['What tech stack did Ganesh use?', 'Tell me about another project', 'What hackathons has Ganesh won?'] },
-    { keywords: ['skill', 'stack', 'python', 'flutter', 'react', 'javascript', 'ml', 'ai', 'framework', 'language'], prompts: ['What are his strongest skills?', 'What projects use this tech?', 'What certifications does Ganesh have?'] },
-    { keywords: ['experience', 'intern', 'work', 'job', 'role', 'codsoft', 'unlox', 'ambassador', 'position'], prompts: ['What projects did he build during internships?', 'Is Ganesh open to new roles?', 'Tell me about his education'] },
-    { keywords: ['contact', 'email', 'reach', 'connect', 'hire', 'linkedin', 'social'], prompts: ['What is his GitHub profile?', 'Where is Ganesh located?', 'Tell me about his background'] },
-    { keywords: ['education', 'college', 'amrita', 'university', 'study', 'degree', 'btech'], prompts: ['What are his career goals?', 'What clubs or activities is he in?', 'Tell me about his projects'] },
-    { keywords: ['goal', 'vision', 'future', 'plan', 'career', 'germany', 'msc'], prompts: ['What is The Linear Paradigm?', 'What is his engineering philosophy?', 'What skills is he building?'] },
-    { keywords: ['philosophy', 'linear', 'paradigm', 'values', 'belief', 'mindset'], prompts: ['Tell me about a time he failed', 'Why should I hire Ganesh?', 'What drives him?'] },
+    { keywords: ['project', 'pralaynetra', 'pramana', 'sutradhara', 'vibecast', 'coride', 'riceagent', 'execucode', 'flip', 'hackathon'], prompts: ['Show his ICCCT2027 ML research paper', 'Explain his 20-skill tech stack', 'What internships has Ganesh completed?'] },
+    { keywords: ['skill', 'stack', 'python', 'django', 'fastapi', 'react', 'flutter', 'postgresql', 'stm32', 'ai'], prompts: ['Which projects use Django or FastAPI?', 'What is his STM32 radar build?', 'Show verified certifications'] },
+    { keywords: ['experience', 'intern', 'work', 'swasti', 'codsoft', 'trivok', 'research', 'nda'], prompts: ['Tell me about Live-in-Labs Team TRIVOK', 'What did he ship at CodSoft?', 'Show his Sem 5 CGPA & coursework'] },
+    { keywords: ['contact', 'email', 'reach', 'connect', 'hire', 'linkedin', 'leetcode', 'github'], prompts: ['Show his LeetCode & CodeChef stats', 'Where does he study?', 'Walk through top 3 flagship builds'] },
+    { keywords: ['education', 'college', 'amrita', 'cgpa', '8.39', 'amazon', 'mlss', 'ibm', 'credly'], prompts: ['Tell me about Amazon MLSS 2026', 'What research papers did he write?', 'Show SIH 2026 & Agent League projects'] },
   ];
 
   function getFollowUps(userText, botText) {
@@ -103,6 +102,8 @@
   let isLoading = false;
   let messages = [];
   let visitorInfo = null; // { name, role }
+  let activeAbortController = null;
+  let pendingPrompt = null;
 
   // ---- DOM REFS ----
   let triggerBtn, panel, welcomeContainer, onboardingContainer, messagesContainer, inputEl, sendBtn;
@@ -401,8 +402,9 @@
       historyForApi.pop();
     }
 
-    // Show typing indicator
+    // Show typing indicator & arm AbortController
     isLoading = true;
+    activeAbortController = typeof AbortController !== 'undefined' ? new AbortController() : null;
     updateSendButton();
     const typingEl = renderTyping();
     messagesContainer.appendChild(typingEl);
@@ -411,6 +413,7 @@
     try {
       const response = await fetch(API_ENDPOINT, {
         method: 'POST',
+        signal: activeAbortController ? activeAbortController.signal : undefined,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: text.trim(),
@@ -488,7 +491,7 @@
 
       // If fullText was empty, render fallback
       if (!fullText) {
-        botBubble.innerHTML = parseMarkdown('I processed your question but received an empty response from the AI engine. 🤔 This can happen during high-traffic periods.\n\nPlease try asking again — I\'m ready for round two! 🔄');
+        botBubble.innerHTML = parseMarkdown('I processed your question but received an empty response from the AI engine. Please try asking again.');
       }
 
       // ---- CONTEXTUAL FOLLOW-UP SUGGESTIONS ----
@@ -509,44 +512,31 @@
       let friendlyText = '';
 
       if (msg.includes('429') || msg.includes('quota') || msg.includes('limit') || msg.includes('capacity') || msg.includes('exhausted') || msg.includes('rate')) {
-        // Case 1: API rate limit / quota exceeded
-        friendlyText = 'Whoa, my neural circuits are overheating! 🧠🔥 The Gemini API limit has been temporarily exhausted — so many awesome visitors are chatting with me right now!\n\nGive it **30 seconds** and try again. Meanwhile, connect directly with Ganesh on [LinkedIn](https://www.linkedin.com/in/kankatala-ganesh-giridhar-071876322) or send a message via the [Contact Page](https://brandofganesh.vercel.app/contact.html)! 🚀';
+        friendlyText = 'The Gemini API rate limit is temporarily exhausted due to active traffic.\n\nWait **30 seconds** and retry, or reach Ganesh directly on [LinkedIn](https://www.linkedin.com/in/kankatala-ganesh-giridhar-071876322) or via [Contact](https://brandofganesh.vercel.app/contact.html).';
       } else if (msg.includes('api key') || msg.includes('api_key') || msg.includes('apikey') || msg.includes('unauthorized') || msg.includes('401') || msg.includes('403') || msg.includes('forbidden')) {
-        // Case 2: API key missing or invalid
-        friendlyText = 'Oops! It looks like my access credentials need a quick refresh. 🔑 This is a backend configuration issue — not something you did wrong at all!\n\nGanesh will fix this shortly. In the meantime, feel free to explore the [Portfolio](https://brandofganesh.vercel.app) or reach out on [LinkedIn](https://www.linkedin.com/in/kankatala-ganesh-giridhar-071876322)! 💼';
-      } else if (msg.includes('timeout') || msg.includes('timed out') || msg.includes('deadline') || msg.includes('504') || msg.includes('aborted')) {
-        // Case 3: Request timeout / gateway timeout
-        friendlyText = 'My response pipeline took a little longer than expected and timed out. ⏱️ This usually happens when the server is under heavy load.\n\nPlease try sending your message again — it usually works on the second attempt! 🔄';
+        friendlyText = 'The backend AI key needs configuration or a quick refresh on the deployment.\n\nIn the meantime, explore the [26 Verified Builds](https://brandofganesh.vercel.app/work.html) or connect on [LinkedIn](https://www.linkedin.com/in/kankatala-ganesh-giridhar-071876322).';
+      } else if (msg.includes('timeout') || msg.includes('timed out') || msg.includes('deadline') || msg.includes('504')) {
+        friendlyText = 'The response pipeline timed out under server load. Please retry your message.';
       } else if (msg.includes('network') || msg.includes('failed to fetch') || msg.includes('fetch') || msg.includes('err_internet') || msg.includes('offline') || msg.includes('dns')) {
-        // Case 4: Network / connectivity issues
-        friendlyText = 'Hmm, it looks like your internet connection hiccupped! 📡 I couldn\'t reach the server.\n\nCheck your Wi-Fi or mobile data and try again. If everything looks fine on your end, the server might be momentarily rebooting — just retry in a few seconds! 🌐';
+        friendlyText = 'Unable to reach `/api/chat`. Check your network connection (or run via Vercel dev/live deployment) and retry shortly.';
       } else if (msg.includes('502') || msg.includes('503') || msg.includes('bad gateway') || msg.includes('service unavailable') || msg.includes('unreachable')) {
-        // Case 5: Server down / bad gateway
-        friendlyText = 'Oh! My home server at Vercel is temporarily taking a quick power nap. 😴💤 This is a brief infrastructure blip and usually resolves in under a minute.\n\nPlease try again shortly, or drop Ganesh a direct mail at **kankatalaganeshgiridhar@gmail.com**! 📬';
+        friendlyText = 'The serverless function is momentarily restarting. Retry shortly or email **kankatalaganeshgiridhar@gmail.com**.';
       } else if (msg.includes('too large') || msg.includes('payload') || msg.includes('413') || msg.includes('content length')) {
-        // Case 6: Payload too large
-        friendlyText = 'That\'s a really detailed question — so detailed that it exceeded my input buffer! 📦 Could you try rephrasing it in a shorter way?\n\nTip: Break complex questions into smaller parts and I\'ll handle each one perfectly! ✨';
+        friendlyText = 'That prompt exceeded the request payload limit. Try breaking it into a shorter, focused question.';
       } else if (msg.includes('safety') || msg.includes('blocked') || msg.includes('content filter') || msg.includes('harm') || msg.includes('recitation')) {
-        // Case 7: Content safety filter triggered
-        friendlyText = 'My AI safety filters flagged something in that request. 🛡️ This is a protective measure to keep our conversation professional and helpful.\n\nCould you try rephrasing your question? I\'m here to help with anything about Ganesh\'s projects, skills, experience, or background! 💡';
+        friendlyText = 'The safety filter flagged part of that query. Please rephrase cleanly around Ganesh\'s projects, skills, experience, or research.';
       } else if (msg.includes('embedding') || msg.includes('vector') || msg.includes('dimension')) {
-        // Case 8: Embedding generation failure
-        friendlyText = 'My semantic search engine had a brief hiccup while converting your question into vectors. 🔢 This is rare and usually fixes itself.\n\nPlease try asking your question again! 🔄';
+        friendlyText = 'Vector generation hit a brief hiccup. Please ask again cleanly.';
       } else if (msg.includes('json') || msg.includes('parse') || msg.includes('unexpected token') || msg.includes('syntax')) {
-        // Case 9: Malformed response / JSON parse error
-        friendlyText = 'I received a response but it got a little scrambled in transit. 📝 Think of it like a partially downloaded file.\n\nPlease retry your question — the next response should come through cleanly! ✅';
+        friendlyText = 'The streamed chunk arrived malformed in transit. Please retry your question.';
       } else if (msg.includes('cors') || msg.includes('origin') || msg.includes('cross-origin')) {
-        // Case 10: CORS / cross-origin issues
-        friendlyText = 'There\'s a cross-origin security policy preventing my connection. 🔒 This is a backend configuration detail that Ganesh can resolve quickly.\n\nIn the meantime, explore the [Projects Page](https://brandofganesh.vercel.app/work.html) directly! 🚀';
+        friendlyText = 'A cross-origin policy blocked the call. Browse [Work Showcase](https://brandofganesh.vercel.app/work.html) directly meanwhile.';
       } else if (msg.includes('ssl') || msg.includes('certificate') || msg.includes('tls') || msg.includes('handshake')) {
-        // Case 11: SSL / certificate errors
-        friendlyText = 'There seems to be a secure connection issue between your browser and my server. 🔐 Try refreshing the page or clearing your browser cache.\n\nIf the issue persists, try a different browser! 🌐';
+        friendlyText = 'TLS handshake failed between client and endpoint. Try refreshing or checking your connection.';
       } else if (err.name === 'AbortError' || msg.includes('abort')) {
-        // Case 12: Request was aborted
-        friendlyText = 'The request was cancelled before I could finish responding. ✋ This sometimes happens with slow connections.\n\nNo worries — just ask again and I\'ll be right on it! ⚡';
+        friendlyText = 'Generation stopped cleanly. Feel free to send another question anytime.';
       } else {
-        // Case 13: Generic unknown error (catch-all)
-        friendlyText = 'Hmm, my digital loops ran into an unexpected recursion! 🌀 Something went a bit sideways while fetching that answer.\n\nTry clicking the **refresh icon** in the header to restart our conversation, or dive directly into Ganesh\'s repositories on [GitHub](https://github.com/Ganesh2006646)! 💻';
+        friendlyText = 'Unexpected error calling `/api/chat`. Reset the conversation using the header button or inspect Ganesh\'s repos on [GitHub](https://github.com/Ganesh2006646).';
       }
 
       const errMsg = {
@@ -558,23 +548,38 @@
       messagesContainer.appendChild(renderMessage(errMsg));
     } finally {
       isLoading = false;
+      activeAbortController = null;
       updateSendButton();
       saveMessages();
       scrollToBottom();
     }
   }
 
-  // ---- UPDATE SEND BUTTON STATE ----
+  // ---- UPDATE SEND / STOP BUTTON STATE ----
   function updateSendButton() {
-    if (sendBtn) {
-      sendBtn.disabled = isLoading || !(inputEl && inputEl.value.trim());
+    if (!sendBtn) return;
+    if (isLoading) {
+      sendBtn.disabled = false;
+      sendBtn.classList.add('is-streaming');
+      sendBtn.setAttribute('aria-label', 'Stop generating');
+      sendBtn.innerHTML = ICONS.stop;
+    } else {
+      sendBtn.classList.remove('is-streaming');
+      sendBtn.setAttribute('aria-label', 'Send');
+      sendBtn.innerHTML = ICONS.arrowUp;
+      sendBtn.disabled = !(inputEl && inputEl.value.trim());
     }
   }
 
   // ---- RESET CONVERSATION ----
   function resetChat() {
+    if (activeAbortController) {
+      try { activeAbortController.abort(); } catch (_) {}
+      activeAbortController = null;
+    }
     messages = [];
     isLoading = false;
+    pendingPrompt = null;
     clearStorage();
 
     if (messagesContainer) {
@@ -628,8 +633,14 @@
       body: JSON.stringify({ name: name, role: role || 'Not specified' }),
     }).catch(function () { /* silent fail */ });
 
-    // Transition: hide onboarding, show welcome with personalized greeting
+    // Transition: hide onboarding, run queued deep-link or show welcome
     if (onboardingContainer) onboardingContainer.style.display = 'none';
+    if (pendingPrompt) {
+      const q = pendingPrompt;
+      pendingPrompt = null;
+      handleSend(q);
+      return;
+    }
     updateWelcomeGreeting();
     if (welcomeContainer) welcomeContainer.style.display = 'flex';
 
@@ -642,6 +653,12 @@
   function handleOnboardingSkip() {
     saveVisitor({ name: '', role: '' });
     if (onboardingContainer) onboardingContainer.style.display = 'none';
+    if (pendingPrompt) {
+      const q = pendingPrompt;
+      pendingPrompt = null;
+      handleSend(q);
+      return;
+    }
     if (welcomeContainer) welcomeContainer.style.display = 'flex';
     setTimeout(function () {
       if (inputEl) inputEl.focus();
@@ -852,7 +869,13 @@
     sendBtn.setAttribute('aria-label', 'Send');
     sendBtn.innerHTML = ICONS.arrowUp;
     sendBtn.disabled = true;
-    sendBtn.addEventListener('click', function () { handleSend(inputEl.value); });
+    sendBtn.addEventListener('click', function () {
+      if (isLoading && activeAbortController) {
+        try { activeAbortController.abort(); } catch (_) {}
+      } else {
+        handleSend(inputEl.value);
+      }
+    });
 
     inputRow.appendChild(wandIcon);
     inputRow.appendChild(inputEl);
@@ -873,6 +896,23 @@
     // --- Load persisted state ---
     loadVisitor();
     loadMessages();
+
+    /* Deep-link entrypoint from Hero CTA / Project Cards / Case Study Modal */
+    window.openPortfolioTwin = function (promptText) {
+      const q = (promptText || '').trim();
+      if (!isOpen) openChat();
+      if (!q) return;
+      const hasVisitor = loadVisitor();
+      if (!hasVisitor && messages.length === 0) {
+        pendingPrompt = q;
+        return;
+      }
+      setTimeout(function () { handleSend(q); }, 120);
+    };
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) closeChat();
+    });
   }
 
   // ---- INIT ----

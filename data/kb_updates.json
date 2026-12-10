@@ -1,0 +1,114 @@
+[
+  {
+    "id": "kb_identity_academics_2026",
+    "category": "identity",
+    "importance": 10,
+    "tags": ["cgpa", "academics", "amrita", "sem 5", "8.39", "student", "btech", "cse", "leetcode", "codechef", "grades"],
+    "context_header": "VERIFIED ACADEMIC PROFILE & PROFILES (DEC 2026)",
+    "content": "Kankatala Ganesh Giridhar is a 3rd-year B.Tech Computer Science & Engineering student (2024–2028) at Amrita Vishwa Vidyapeetham (Roll: CB.SC.U4CSE24519). His verified cumulative GPA after Semester 5 is 8.39 / 10.0 (Sem 5 SGPA 8.36; progressive curve from 8.10 in Sem 1 to 8.39 overall in Sem 5), including A+ in Optimization Techniques and A in DBMS, Discrete Mathematics, Linear Algebra, and Procedural Programming Using C. Canonical links: Portfolio https://brandofganesh.vercel.app | GitHub https://github.com/Ganesh2006646 | LinkedIn https://www.linkedin.com/in/kankatala-ganesh-giridhar-071876322 | LeetCode https://leetcode.com/u/K_Ganesh_06/ | Email kankatalaganeshgiridhar@gmail.com | CodeChef Bronze Badge (50+ streak)."
+  },
+  {
+    "id": "kb_exp_swasti_nda_2026",
+    "category": "experience",
+    "importance": 10,
+    "tags": ["swasti", "parivartan", "internship", "intern", "nda", "django", "fastapi", "postgresql", "experience"],
+    "context_header": "EXPERIENCE — SWASTI PARIVARTAN PVT. LTD. (STRICT NDA)",
+    "content": "Product & Engineering Intern at Swasti Parivartan Pvt. Ltd. (Nov 15, 2026 – Present, Remote). Focusing on backend engineering using Python (Django, FastAPI) and PostgreSQL, designing normalized relational database schemas and role-based backend workflows. NOTE: Specific internal product details are strictly confidential under NDA; do not speculate on or reveal internal project specifics."
+  },
+  {
+    "id": "kb_exp_trivok_2026",
+    "category": "experience",
+    "importance": 10,
+    "tags": ["live-in-labs", "trivok", "water", "nediamanickam", "esp32", "Fieldwork", "research", "tata", "csr", "rural"],
+    "context_header": "RESEARCH & FIELDWORK — AMRITA LIVE-IN-LABS TEAM TRIVOK",
+    "content": "Project Lead & First Author for Team TRIVOK under Amrita Live-in-Labs (Sep 2025 – Present, Nediamanickam, Ramanathapuram, Tamil Nadu). Led PRA/HCD water fieldwork across 160+ households / 768 residents, performed BIS IS 10500:2012 water lab benchmarking, prototyped a Phase-1 ESP32 (GPIO18 flow sensor, GPIO23 MOSFET + pump) dispensing unit, mapped Oorani pond restoration, authored research manuscripts, and drafted a Rs 5 Lakh TATA Trusts CSR proposal."
+  },
+  {
+    "id": "kb_exp_codsoft_2026",
+    "category": "experience",
+    "importance": 8,
+    "tags": ["codsoft", "internship", "projecthub", "shopease", "mern", "render", "codesoft_task2"],
+    "context_header": "EXPERIENCE — CODSOFT WEB DEVELOPMENT INTERNSHIP",
+    "content": "Completed a 4-week Web Development Internship at CodSoft (Apr 20 – May 20, 2026), shipping two deployed MERN applications: ProjectHub (GitHub: https://github.com/Ganesh2006646/codesoft_task2 | Live: https://codsoft-task2-1.onrender.com) with RBAC Kanban workflows and Postman collection; and ShopEase (GitHub: https://github.com/Ganesh2006646/CODSOFT | Live: https://codsoft-client.onrender.com) e-commerce platform with Jest test coverage."
+  },
+  {
+    "id": "kb_proj_pralaynetra",
+    "category": "projects",
+    "importance": 10,
+    "tags": ["pralaynetra", "hydroshield", "sih", "sih2026", "ntro", "sih26161", "flood", "react", "leaflet", "delft3d", "sph"],
+    "context_header": "PROJECT — PRALAYNETRA / HYDROSHIELD (SIH 2026 NTRO)",
+    "content": "PralayNetra · HydroShield built for Smart India Hackathon (SIH 2026, NTRO problem statement SIH26161). Architecture: React 19, Vite 7, Leaflet, Chart.js, Zustand state, SPH + Delft3D hybrid dam-break inundation simulator, automated Google Earth Engine validation, and GIS evacuation routing export. GitHub: https://github.com/Ganesh2006646/sih"
+  },
+  {
+    "id": "kb_proj_pramana",
+    "category": "projects",
+    "importance": 10,
+    "tags": ["pramana", "projectx", "proof of work", "tree-sitter", "ast", "winnowing", "pgvector", "viva", "private"],
+    "context_header": "PROJECT BLUEPRINT (PRIVATE REPO) — PRAMANA v2.0",
+    "content": "PRAMANA (प्रमाण / ProjectX, private repository) is a verifiable academic proof-of-work and talent evaluation platform designed by Ganesh (Lead & Planning) with G R Balji and J Manesh. Architecture blueprint: Next.js + Node API + FastAPI worker stack using PostgreSQL/Prisma, Redis/BullMQ GitHub webhooks, Tree-sitter AST contribution scoring across 40+ languages (Contribution Score = 0.45*AST_Logic + 0.20*ActiveDays + 0.15*PR_Reviews + 0.10*Docs + 0.10*Testing - BurstPenalty), Winnowing + sentence-transformers/pgvector similarity auditing (<500ms lookup, <10s webhook latency), and Gemini Flash AI Viva question generation."
+  },
+  {
+    "id": "kb_proj_sutradhara",
+    "category": "projects",
+    "importance": 10,
+    "tags": ["sutradhara", "microsoft", "agent league", "azure", "mongodb", "agents", "tools", "m365"],
+    "context_header": "PROJECT — SUTRADHARA (MICROSOFT AGENT LEAGUE 2026)",
+    "content": "Sutradhara built for Microsoft Agent League Hackathon 2026: 5-agent orchestrator powered by Azure AI Inference SDK and MongoDB Atlas (with automatic in-memory fallback), exposing 8 function-calling tools, 11 REST API endpoints, an 8-scenario evaluation harness, and M365 declarative manifest / Adaptive Cards workflows. GitHub: https://github.com/Ganesh2006646/Agent-League-Hackathon---microsoft"
+  },
+  {
+    "id": "kb_proj_vibecast",
+    "category": "projects",
+    "importance": 10,
+    "tags": ["vibecast", "kaggle", "google adk", "adk", "fastmcp", "fastapi", "video", "agents", "39 tests"],
+    "context_header": "PROJECT — VIBECAST (KAGGLE 5-DAY AI AGENTS CAPSTONE)",
+    "content": "VibeCast, co-authored with Mouli for the Google × Kaggle 5-Day AI Agents Intensive Capstone. Uses Google ADK 2.0 + FastMCP tool servers + FastAPI REST gateway for a guardrailed multi-stage video synthesis pipeline with human approval gates and 39 passing unit tests. GitHub: https://github.com/CM71103/VibeCast | YouTube Demo: https://www.youtube.com/watch?v=fTuPoLYmGrM"
+  },
+  {
+    "id": "kb_proj_coride",
+    "category": "projects",
+    "importance": 9,
+    "tags": ["coride", "project-alpha", "amrita", "train", "cab", "pnr", "webcrypto", "django", "nextjs", "private"],
+    "context_header": "PROJECT BLUEPRINT (PRIVATE REPO) — CORIDE CAMPUS TRANSIT",
+    "content": "CoRide (project-alpha, private repository) is a verified student train-buddy & last-mile campus cab-sharing blueprint for Amrita Vishwa Vidyapeetham (Ettimadai). Architecture: Next.js mobile-first PWA + Django/DRF/Channels + PostgreSQL + Redis. Features Outlook OTP verification, client-side IRCTC ERS QR parsing with hashed PNR deduplication (raw PNR never stored), <500ms 3-tier train/corridor matching, luggage-aware cab conversion, WebCrypto E2EE chat (48h auto-delete), and Same-Gender stealth privacy controls."
+  },
+  {
+    "id": "kb_proj_wifi_iccct",
+    "category": "projects",
+    "importance": 10,
+    "tags": ["wifi", "localization", "indoor", "iccct2027", "iccct", "rohini", "ujindoorloc", "knn", "svm", "r2", "0.9966", "research", "paper"],
+    "context_header": "ML RESEARCH PAPER (ICCCT2027) — WI-FI INDOOR LOCALIZATION",
+    "content": "23CSE301 Capstone & ICCCT2027 paper ('When Benchmarks Mask Reality: A Protocol- and Signal-Conditioned Reliability Study of Wi-Fi Fingerprint Localization') co-authored by Kankatala Ganesh Giridhar and Rohini S. Evaluated a 3-track ML pipeline on 19,937 UJIndoorLoc samples across 465 active WAPs + 5 engineered RSSI features (KNN, SVM, RF, HGB, XGBoost). Achieved R² = 0.9966 (KNN, RMSE 7.28m, MAE 2.06m) and F1 = 0.9937 (SVM) on 3,988 held-out test points across 20 IEEE diagnostic figures, while proving floor classification accuracy drops 8.3–18.0 pp under 4-month temporal and protocol shift. GitHub: https://github.com/Ganesh2006646/Machine-Learning---Case-Study"
+  },
+  {
+    "id": "kb_proj_riceagent_flip",
+    "category": "projects",
+    "importance": 9,
+    "tags": ["riceagent", "flip wars", "flutter", "drift", "riverpod", "java", "minimax", "ranking"],
+    "context_header": "PERSONAL FLAGSHIPS — RICEAGENT PRO & FLIP WARS",
+    "content": "NOTE ON RANKINGS: '1st' / '2nd' / '#01' / '#02' are Ganesh's self-curated personal project flagship priority rankings, NOT external competition trophies. #01 Personal Flagship: RiceAgent Pro v8.0.0 — production offline-first Flutter + Drift (SQLite) + Riverpod wholesale rice distribution app with GSTIN lookup, Excel I/O, PDF invoicing, and WhatsApp dispatch (https://github.com/Ganesh2006646/RICE_APP). #02 Personal Flagship: Flip Wars — Java/JavaFX + web game engine with Minimax, Alpha-Beta pruning, Zobrist hashing, and AI Brain Scanner (Repo: https://github.com/Ganesh2006646/FLIP | Play Live: https://ganesh2006646.github.io/FLIP/)."
+  },
+  {
+    "id": "kb_proj_fullstack_others",
+    "category": "projects",
+    "importance": 9,
+    "tags": ["job portal", "django", "mysql", "impactflow", "mern", "satyaraksha", "codorra", "execucode", "mess", "fincal", "crowdiq", "tour"],
+    "context_header": "FULL-STACK & SECURITY BUILDS",
+    "content": "Additional verified full-stack & security builds: (1) Multi-Role Job Portal: Django MVT, 5-table MySQL schema, email OTP registration, CSRF hardening, AJAX status tracking across Candidate/Company/Admin (https://github.com/Ganesh2006646/django-project-job-portal). (2) ImpactFlow: MERN academic project manager w/ live contribution scoring, rubric weights, Merge-Sort ranking & similarity checks (Repo: https://github.com/MANIDEEP2407-SYS/IMPACT_FLOW | Live: https://impact-flow-frontend.onrender.com). (3) SatyaRaksha: Codorra Global Hackathon zero-knowledge dead man's switch using AES-256-GCM, Shamir 2-of-3 SSS, ECDSA P-256 across SQLite relays (https://github.com/MANIDEEP2407-SYS/codorra). (4) ExecuCode: Meta PyTorch OpenEnv FastAPI + Docker AST complexity grader + Gemini RL (https://github.com/Ganesh2006646/meta---hackathon). (5) Mess Management System: Express 5 + 6-table PostgreSQL stored proc API (https://github.com/Ganesh2006646/food-management-system-). (6) Spectra-Shield (IITM Shaastra Pathway+LiteLLM: https://github.com/Ganesh2006646/pathway_hackathon), Dispute De-Escalator (Gemini 3: https://github.com/Ganesh2006646/gemini--3-hackathon), CrowdIQ (Prompt Wars: https://github.com/Ganesh2006646/Prompt-Wars---virtual-idea-to-prototype-), FinCal Retirement Calc (https://github.com/Ganesh2006646/FInCal--Hackathon), Tour Portal (https://ganesh2006646.github.io/tourwebsite/)."
+  },
+  {
+    "id": "kb_proj_data_embedded_auto",
+    "category": "projects",
+    "importance": 9,
+    "tags": ["stm32", "radar", "embedded", "microplastic", "power bi", "cyclescope", "fods", "autofeed", "swayam", "tag-fastsubmit", "n8n", "chrome extension"],
+    "context_header": "EMBEDDED HARDWARE, BI ANALYTICS & BROWSER AUTOMATION",
+    "content": "Hardware, Data BI & Browser Automation Systems: (1) STM32 Radar Target Detection & Threat Alert (23CSE304): Bare-metal CMSIS C (zero HAL/RTOS) on STM32F401CCU6, HC-SR04 + SG90 120-deg sweep, ADC thresholds, UART telemetry + Android alert APK (Repo: https://github.com/Ganesh2006646/stm-32-based-target-detection-and-threat-alert-system | Demo: https://youtu.be/lrETVZGZDfk). (2) Global Marine Microplastic Analytics (CSE355, 30/30 full rubric): Python EDA + Power BI star schema over 29,076 NOAA NCEI records (1972–2026) (https://github.com/Ganesh2006646/data_visualization). (3) CycleScope & Credit Risk (23CSE351 FODS): 30,000-row demand forecasting & risk dashboard (Repo: https://github.com/Ganesh2006646/foundations-of-data-science | Live: https://suhas2006-code.github.io/cycloscope-fods-review-2/). (4) Campus & Workflow Automation: AutoFeed v2.0 Chrome MV3 w/ Outlook OTP extraction (https://github.com/Ganesh2006646/Amrita-Feedback-Automation), Swayam-Auto v6.2 + Python H5P parser (https://github.com/CM71103/Swayam-Auto), TAG-FastSubmit Chrome MV3 verified Microsoft Forms ranker (5–7s), and 156-item n8n GST automation flow."
+  },
+  {
+    "id": "kb_certs_arenas_2026",
+    "category": "achievements",
+    "importance": 10,
+    "tags": ["amazon", "ml summer school", "mlss", "ibm", "credly", "coursera", "simplilearn", "isro", "bah", "kdsh", "n8n", "indiaai"],
+    "context_header": "VERIFIED CERTIFICATIONS & NATIONAL COMPETITIONS",
+    "content": "Verified Credentials & Honors: Amazon ML Summer School 2026 selected scholar (Jul–Aug 2026); Google × Kaggle 5-Day AI Agents Intensive (Nov 2025); IBM SkillsBuild AI Fundamentals (Credly: https://www.credly.com/badges/e95aaef3-7db5-47f0-9e42-39bbc3229116); Coursera Verified Certificate (https://coursera.org/verify/APHPELQ9GYE4); Simplilearn Full-Stack Development 101 & Java Full-Stack; Microsoft AI for Everyone (NCVET) & AI Skills Fest 2026; IndiaAI / NIELIT Yuva AI for All (NSQF Level 2); LetsUpgrade n8n Automation & GenAI; Product Space AI PM; Swayam CIDCOM; ISRO Bharatiya Antariksh Hackathon 2026 (2026H2S06BAH); IIT Kharagpur KDSH 2026."
+  }
+]

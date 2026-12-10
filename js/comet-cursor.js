@@ -8,11 +8,14 @@
   'use strict';
 
   const hero = document.querySelector('.hero');
-  if (!hero || window.innerWidth <= 768) return;
+  const motionReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!hero || window.innerWidth <= 768 || motionReduced || !finePointer) return;
 
   /* --- Canvas setup --- */
   const canvas = document.createElement('canvas');
   canvas.id = 'comet-cursor-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
   hero.style.position = 'relative';
   hero.appendChild(canvas);
   const ctx = canvas.getContext('2d');

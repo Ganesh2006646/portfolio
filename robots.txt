@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ganeshgiridhar.dev/sitemap.xml
+Sitemap: https://brandofganesh.vercel.app/sitemap.xml

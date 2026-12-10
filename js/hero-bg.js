@@ -7,10 +7,15 @@
 
   const hero = document.querySelector('.hero');
   if (!hero) return;
-  if (window.innerWidth <= 768) { initMobileGradient(); return; }
+  const motionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (window.innerWidth <= 768 || (motionQuery && motionQuery.matches)) {
+    initMobileGradient();
+    return;
+  }
 
   const canvas = document.createElement('canvas');
   canvas.id = 'hero-webgl-bg';
+  canvas.setAttribute('aria-hidden', 'true');
   hero.insertBefore(canvas, hero.firstChild);
 
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
@@ -157,15 +162,28 @@ void main(){
     gl.uniform2f(uRes, canvas.width, canvas.height);
     gl.uniform2f(uMouse, mouseX, mouseY);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    animId = requestAnimationFrame(render);
+    if (!motionQuery || !motionQuery.matches) {
+      animId = requestAnimationFrame(render);
+    }
   }
   animId = requestAnimationFrame(render);
+
+  if (motionQuery && typeof motionQuery.addEventListener === 'function') {
+    motionQuery.addEventListener('change', (ev) => {
+      if (ev.matches && animId) {
+        cancelAnimationFrame(animId);
+      } else if (!ev.matches) {
+        animId = requestAnimationFrame(render);
+      }
+    });
+  }
 
   /* --- Mobile Fallback: CSS animated gradient --- */
   function initMobileGradient() {
     if (!hero) return;
     const div = document.createElement('div');
     div.id = 'hero-webgl-bg';
+    div.setAttribute('aria-hidden', 'true');
     div.classList.add('hero-bg-mobile');
     hero.insertBefore(div, hero.firstChild);
   }

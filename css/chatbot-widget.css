@@ -5,26 +5,32 @@
    Onboarding overlay, Session persistence.
    ================================================ */
 
-/* --- CSS Custom Properties --- */
+/* --- CSS Custom Properties (Synced to Portfolio Tokens) --- */
 :root {
-  --chat-bg: linear-gradient(135deg, rgba(16, 21, 44, 0.98) 0%, rgba(33, 20, 36, 0.98) 100%);
-  --chat-glass: rgba(16, 20, 38, 0.85);
-  --chat-border: rgba(255, 255, 255, 0.06);
-  --chat-border-hover: rgba(255, 255, 255, 0.12);
-  --chat-accent: #a855f7;
-  --chat-accent-2: #22d3ee;
-  --chat-accent-dim: rgba(168, 85, 247, 0.15);
-  --chat-accent-glow: rgba(168, 85, 247, 0.35);
+  --chat-bg: linear-gradient(145deg, rgba(13, 13, 20, 0.98) 0%, rgba(23, 16, 36, 0.98) 100%);
+  --chat-glass: rgba(17, 17, 26, 0.9);
+  --chat-border: rgba(255, 255, 255, 0.09);
+  --chat-border-hover: rgba(183, 148, 246, 0.25);
+  --chat-accent: #B794F6;
+  --chat-accent-solid: #6C3CE1;
+  --chat-accent-2: #22D3EE;
+  --chat-accent-dim: rgba(108, 60, 225, 0.18);
+  --chat-accent-glow: rgba(108, 60, 225, 0.35);
   --chat-accent-2-glow: rgba(34, 211, 238, 0.25);
-  --chat-gradient: linear-gradient(135deg, #a855f7 0%, #6d28d9 40%, #06b6d4 100%);
-  --chat-gradient-subtle: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(6, 182, 212, 0.10) 100%);
-  --chat-text: #f3f4f6;
-  --chat-text-muted: #9ca3af;
-  --chat-user-bg: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
-  --chat-bot-bg: rgba(255, 255, 255, 0.035);
-  --chat-radius: 24px;
-  --chat-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --chat-gradient: linear-gradient(135deg, #6C3CE1 0%, #8B5CF6 48%, #06B6D4 100%);
+  --chat-gradient-subtle: linear-gradient(135deg, rgba(108, 60, 225, 0.16) 0%, rgba(34, 211, 238, 0.10) 100%);
+  --chat-text: #F4F4F6;
+  --chat-text-muted: #A1A1B0;
+  --chat-user-bg: linear-gradient(135deg, #6C3CE1 0%, #0891B2 100%);
+  --chat-bot-bg: rgba(255, 255, 255, 0.045);
+  --chat-radius: 20px;
+  --chat-font: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --chat-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+body.work-theme .rag-chat-panel {
+  border-color: rgba(15, 23, 42, 0.2);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
 }
 
 /* ================================================
@@ -249,12 +255,14 @@
 
 .rag-chat-reset,
 .rag-chat-close {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(244, 244, 246, 0.65);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -849,8 +857,10 @@
 }
 
 .rag-chat-send-btn {
-  width: 34px;
-  height: 34px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: none;
   background: var(--chat-user-bg);
@@ -861,7 +871,31 @@
   justify-content: center;
   transition: all 0.2s ease;
   flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(168, 85, 247, 0.3);
+  box-shadow: 0 3px 10px rgba(108, 60, 225, 0.35);
+}
+
+.rag-chat-send-btn.is-streaming {
+  background: #DC2626;
+  box-shadow: 0 3px 12px rgba(220, 38, 38, 0.4);
+}
+
+.rag-chat-trigger:focus-visible,
+.rag-chat-reset:focus-visible,
+.rag-chat-close:focus-visible,
+.rag-chat-send-btn:focus-visible,
+.rag-quick-chip:focus-visible,
+.rag-followup-chip:focus-visible {
+  outline: 2px solid var(--chat-accent-2);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rag-chat-trigger .rag-orb,
+  .rag-chat-trigger .rag-orbit-ring,
+  .rag-chat-trigger .rag-aura,
+  .rag-header-sparkle {
+    animation: none !important;
+  }
 }
 
 .rag-chat-send-btn:hover:not(:disabled) {

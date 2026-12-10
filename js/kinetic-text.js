@@ -95,6 +95,18 @@
 
   /* --- Initialize --- */
   function init() {
+    const motionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if ((motionQuery && motionQuery.matches) || window.innerWidth <= 600) {
+      const heroSub = document.querySelector('.hero-subtitle');
+      if (heroSub) {
+        gsap.set(heroSub, { opacity: 1, y: 0 });
+      }
+      document.querySelectorAll('.hero-title, .section-title, .section-head h2').forEach((el) => {
+        el.style.opacity = '1';
+      });
+      return;
+    }
+
     function whenEntryReady(callback) {
       if (window.__PORTFOLIO_ENTRY_READY) {
         callback();

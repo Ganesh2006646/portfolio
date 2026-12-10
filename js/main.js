@@ -43,6 +43,7 @@ function initCursor() {
   const cursorDot = document.querySelector('.cursor-dot');
   if (!cursor || !cursorDot) return;
   if (prefersReducedMotion()) return;
+  if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.innerWidth <= 768) return;
 
   // Activate cursor-none only when JS is running and cursor elements exist
@@ -490,6 +491,8 @@ function initMagneticButtons() {
    3D TILT EFFECT ON PROJECT CARDS
    ========================================== */
 function initTiltCards() {
+  if (prefersReducedMotion()) return;
+  if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.innerWidth <= 768) return;
   document.querySelectorAll('.work-item').forEach(card => {
     card.addEventListener('mousemove', (e) => {
@@ -546,7 +549,7 @@ function initContactForm() {
     // Validate collaboration radio
     const collabSelected = form.querySelector('input[name="collaboration"]:checked');
     if (!collabSelected) {
-      showMessage('error', '⚠ Please select a type of collaboration.');
+      showMessage('error', 'Please select a type of collaboration.');
       return;
     }
 
@@ -656,16 +659,16 @@ function initContactForm() {
     btn.disabled = false;
 
     if (sheetSaved) {
-      btn.innerHTML = '<span>Submitted ✓</span>';
+      btn.innerHTML = '<span>Submitted</span>';
       btn.style.background = 'var(--success)';
-      showMessage('success', '✓ Thanks! Your message was submitted successfully. I will get back to you soon.');
+      showMessage('success', 'Thanks — your message was submitted successfully. I will get back to you soon.');
       form.reset();
     } else {
       btn.innerHTML = '<span>Try Email Instead</span>';
       btn.style.background = '';
       showMessage(
         'warning',
-        `⚠ Could not confirm Google Sheets submission right now. <a href="${mailtoHref}">Send via email instead</a>.`,
+        `Could not confirm Google Sheets submission right now. <a href="${mailtoHref}">Send via email instead</a>.`,
         true
       );
     }

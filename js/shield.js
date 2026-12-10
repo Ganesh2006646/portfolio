@@ -25,7 +25,7 @@
   _printCSS.textContent =
     '@media print {' +
       'body::before {' +
-        'content: "© ' + new Date().getFullYear() + ' Kankatala Ganesh Giridhar — ganeshgiridhar.dev";' +
+        'content: "© ' + new Date().getFullYear() + ' Kankatala Ganesh Giridhar — brandofganesh.vercel.app";' +
         'display: block; text-align: center; padding: 1rem;' +
         'font-family: system-ui; font-size: 12px; color: #6C3CE1;' +
       '}' +
