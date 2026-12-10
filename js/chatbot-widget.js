@@ -179,7 +179,14 @@
     }
   }
 
+  function isSafeHref(url) {
+    if (!url) return false;
+    const trimmed = url.trim();
+    return /^(https?:\/\/|mailto:|\/(?!\/)|\.\/|#)/i.test(trimmed);
+  }
+
   function createLink(text, url) {
+    if (!isSafeHref(url)) return text;
     const isSelf = isPortfolioLink(url);
     const target = isSelf ? '_self' : '_blank';
     const rel = isSelf ? '' : ' rel="noopener noreferrer"';
@@ -199,11 +206,22 @@
     html = html.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>');
     // Inline code
     html = html.replace(/`([^`]+)`/g, '<code class="rag-inline-code">$1</code>');
-    // Bare URLs (http/https) not already wrapped in an anchor tag
-    html = html.replace(/(?<!href="|">)(https?:\/\/[^\s<]+)/g, function (match, p1) {
-      return createLink(p1, p1);
+    // Bare URLs (http/https) not already wrapped in an anchor tag; keep trailing punctuation outside link
+    html = html.replace(/(?<!href="|">)(https?:\/\/[^\s<]+)/g, function (match) {
+      const clean = match.replace(/[).,;:!?]+$/, '');
+      const trail = match.slice(clean.length);
+      return createLink(clean, clean) + trail;
     });
     return html;
+  }
+
+  function parseTableRow(rowLine) {
+    const trimmed = rowLine.trim().replace(/^\|/, '').replace(/\|$/, '');
+    return trimmed.split('|').map(function (c) { return c.trim(); });
+  }
+
+  function isTableSeparator(line) {
+    return /^\s*\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?\s*$/.test(line);
   }
 
   function parseMarkdown(text) {
@@ -211,13 +229,13 @@
 
     // Extract code blocks first to protect them
     const codeBlocks = [];
-    text = text.replace(/```(\w*)\n([\s\S]*?)```/g, function (match, lang, code) {
+    text = text.replace(/```(\w*)\r?\n([\s\S]*?)```/g, function (match, lang, code) {
       const id = '\x00CODEBLOCK_' + codeBlocks.length + '\x00';
       codeBlocks.push({ lang: lang || 'text', code: code.trimEnd() });
       return id;
     });
 
-    const lines = text.split('\n');
+    const lines = text.split(/\r?\n/);
     const htmlParts = [];
     let inList = false;
     let listType = '';
@@ -237,18 +255,39 @@
       const codeMatch = line.match(/^\x00CODEBLOCK_(\d+)\x00$/);
       if (codeMatch) {
         closeList();
-        const block = codeBlocks[parseInt(codeMatch[1])];
+        const block = codeBlocks[parseInt(codeMatch[1], 10)];
         const langLabel = block.lang;
         const escapedCode = escapeHtml(block.code);
         htmlParts.push(
           '<div class="rag-code-block">' +
           '<div class="rag-code-header">' +
           '<span class="rag-code-lang">' + escapeHtml(langLabel) + '</span>' +
-          '<button class="rag-copy-btn" onclick="navigator.clipboard.writeText(this.closest(\'.rag-code-block\').querySelector(\'code\').textContent).then(function(){var b=event.target;b.textContent=\'Copied!\';setTimeout(function(){b.textContent=\'Copy\'},1500)})">Copy</button>' +
+          '<button class="rag-copy-btn" onclick="var b=this;navigator.clipboard.writeText(b.closest(\'.rag-code-block\').querySelector(\'code\').textContent).then(function(){b.textContent=\'Copied!\';setTimeout(function(){b.textContent=\'Copy\'},1500)})">Copy</button>' +
           '</div>' +
           '<pre><code>' + escapedCode + '</code></pre>' +
           '</div>'
         );
+        continue;
+      }
+
+      // Markdown tables
+      if (line.includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+        closeList();
+        const headers = parseTableRow(line);
+        let tableHtml = '<div class="rag-table-wrap"><table class="rag-md-table"><thead><tr>' +
+          headers.map(function (h) { return '<th>' + processInline(h) + '</th>'; }).join('') +
+          '</tr></thead><tbody>';
+        i += 2; // Skip header & separator
+        while (i < lines.length && lines[i].includes('|') && lines[i].trim() !== '') {
+          const cells = parseTableRow(lines[i]);
+          tableHtml += '<tr>' + headers.map(function (_, idx) {
+            return '<td>' + processInline(cells[idx] || '') + '</td>';
+          }).join('') + '</tr>';
+          i++;
+        }
+        i--; // Rewind for outer loop increment
+        tableHtml += '</tbody></table></div>';
+        htmlParts.push(tableHtml);
         continue;
       }
 
@@ -351,7 +390,7 @@
     const history = [];
     let expectedRole = 'user';
     for (const msg of messages) {
-      if (msg.text.startsWith('Connection error:')) continue;
+      if (msg.isError || (msg.text && msg.text.startsWith('Connection error:'))) continue;
       const role = msg.sender === 'user' ? 'user' : 'model';
       if (role === expectedRole) {
         history.push({
@@ -372,6 +411,11 @@
   // ---- SEND MESSAGE (SSE Streaming) ----
   async function handleSend(text) {
     if (!text || !text.trim() || isLoading) return;
+
+    // Remove any stale follow-up suggestion chips from earlier turns
+    if (messagesContainer) {
+      messagesContainer.querySelectorAll('.rag-followups').forEach(function (el) { el.remove(); });
+    }
 
     // Transition from welcome/onboarding to messages
     if (welcomeContainer && welcomeContainer.style.display !== 'none') {
@@ -459,21 +503,20 @@
 
           if (data === '[DONE]') continue;
 
+          let parsed = null;
           try {
-            const parsed = JSON.parse(data);
-            if (parsed.error) {
-              throw new Error(parsed.error);
-            }
-            if (parsed.text) {
-              fullText += parsed.text;
-              botBubble.innerHTML = parseMarkdown(fullText);
-              scrollToBottom();
-            }
-          } catch (parseErr) {
-            // Skip malformed chunks
-            if (parseErr.message && !parseErr.message.includes('JSON')) {
-              throw parseErr; // Re-throw actual errors
-            }
+            parsed = JSON.parse(data);
+          } catch (_) {
+            // Skip malformed SSE JSON chunk
+            continue;
+          }
+          if (parsed.error) {
+            throw new Error(parsed.error);
+          }
+          if (parsed.text) {
+            fullText += parsed.text;
+            botBubble.innerHTML = parseMarkdown(fullText);
+            scrollToBottom();
           }
         }
       }
@@ -543,6 +586,7 @@
         id: (Date.now() + 1).toString(),
         sender: 'bot',
         text: friendlyText,
+        isError: true,
       };
       messages.push(errMsg);
       messagesContainer.appendChild(renderMessage(errMsg));
@@ -711,6 +755,7 @@
   }
 
   function closeChat() {
+    pendingPrompt = null;
     panel.classList.add('closing');
     setTimeout(function () {
       isOpen = false;

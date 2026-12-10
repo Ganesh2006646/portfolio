@@ -700,6 +700,40 @@ body.work-theme .rag-chat-panel {
   border-bottom-color: rgba(233, 213, 255, 0.6);
 }
 
+/* Markdown Tables */
+.rag-table-wrap {
+  margin: 8px 0;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.rag-md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.rag-md-table th,
+.rag-md-table td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.rag-md-table th {
+  font-weight: 600;
+  color: #e9d5ff;
+  background: rgba(168, 85, 247, 0.1);
+}
+
+.rag-md-table tr:last-child td {
+  border-bottom: none;
+}
+
 /* ================================================
    CODE BLOCKS WITH COPY BUTTON
    ================================================ */

@@ -30,11 +30,11 @@ This is not a basic static site. It is a full-stack production application combi
 
 | Feature | Details |
 |---|---|
-| 🤖 **AI Digital Twin** | Gemini 2.5 Flash RAG chatbot with streaming SSE, 399 vector chunks, conversational memory |
+| 🤖 **AI Digital Twin** | Gemini 2.5 Flash hybrid RAG chatbot with streaming SSE, `kb_updates.json` + 399-chunk vector store, conversational memory |
 | 🎬 **Cinematic UX** | Multi-panel page transitions, WebGL hero, comet cursor, kinetic typography |
-| 🔮 **3D Tech Stack** | Three.js physics sphere cluster with scroll-driven Fibonacci assembly + mouse repulsion |
+| 🔮 **3D Tech Stack** | Three.js 20-sphere interactive physics arsenal with domain filtering and live project inspector |
 | ⚡ **Zero Build Step** | Pure HTML/CSS/Vanilla JS frontend — no bundler, no framework |
-| 🃏 **Personal Deck** | Interactive slide deck presentation tracing personal philosophy and timelines |
+| 🃏 **Journey Deck** | 6-chapter GSAP ScrollTrigger presentation deck tracing field empathy, ML/BI, and The Linear Paradigm |
 | 📡 **Serverless Backend** | Vercel Edge Functions for RAG chat and visitor logging |
 | 📊 **Dual Analytics** | Vercel Web Analytics + Google Sheets visitor/lead capture |
 
@@ -118,10 +118,10 @@ The chatbot is backed by a curated personal knowledge base across **15 categorie
 | Upskilling | Certifications and competitive programming (LeetCode, CodeChef) |
 
 ### Work — `work.html`
-9 projects with vertical scroll-progress bar, 3D tilt perspective cards, project imagery, and repository links.
+26 verified builds (14 flagship spotlight + 12 extended archive) with domain filter tabs, live search, Case Study deep-dive modal, and one-click AI Twin prompts.
 
 ### Journey — `journey.html`
-Interactive personal presentation deck detailing core philosophy, timelines, and the "Linear Paradigm".
+Interactive 6-chapter GSAP presentation deck with sticky chapter scrubber rail tracing MPC origins, Live-in-Labs® Team TRIVOK fieldwork, applied ML & BI, national hackathons, production scale, and The Linear Paradigm.
 
 ### Contact — `contact.html`
 Collaboration-intent radio selectors + Google Sheets logging via iframe POST (CORS-bypassed) + auto-generated `mailto:` fallback.
@@ -136,10 +136,10 @@ Collaboration-intent radio selectors + Google Sheets logging via iframe POST (CO
 | **Animation** | GSAP 3.12.5, ScrollTrigger, SplitType |
 | **3D / WebGL** | Three.js r128 |
 | **AI Model** | Google Gemini 2.5 Flash |
-| **Embeddings** | Gemini Embedding Exp-03 (3072-dim) |
+| **Embeddings** | Gemini Embedding 2 (`gemini-embedding-2`, 3072-dim) |
 | **Backend** | Vercel Serverless Functions (Node.js) |
 | **Hosting** | Vercel Edge Network |
-| **Data Store** | JSON vector store (in-repo) |
+| **Data Store** | Hybrid RAG (`data/kb_updates.json` + `data/vectors.json`) |
 | **Analytics** | Vercel Web Analytics + Google Sheets (Apps Script) |
 
 ---
@@ -155,10 +155,11 @@ portfolio/
 ├── vercel.json                 # Vercel deployment config
 ├── package.json                # Dependencies (@google/generative-ai)
 ├── robots.txt                  # SEO crawler directives
-├── sitemap.xml                 # XML sitemap (3 URLs)
+├── sitemap.xml                 # XML sitemap (4 URLs)
 │
 ├── api/
-│   ├── chat.js                 # RAG chatbot endpoint (SSE streaming)
+│   ├── chat.js                 # Hybrid RAG chatbot endpoint (SSE streaming)
+│   ├── rag-retriever.js        # Semantic cosine + lexical hybrid retriever & NDA guard
 │   └── log-visitor.js          # Visitor lead logging to Google Sheets
 │
 ├── css/
@@ -177,7 +178,8 @@ portfolio/
 │   └── shield.js               # Source-protection layer
 │
 ├── data/
-│   └── vectors.json            # 399 pre-embedded RAG chunks (24.8 MB)
+│   ├── kb_updates.json         # Verified Dec 2026 canonical RAG knowledge records
+│   └── vectors.json            # Pre-embedded 3072-dim biography & LinkedIn vector chunks
 │
 ├── assets/
 │   └── images/                 # WebP-optimised portfolio assets
@@ -270,7 +272,7 @@ Auto-deploys on every push to `main` via Vercel:
 ## 🧑‍💻 Author
 
 **Kankatala Ganesh Giridhar**
-B.Tech Computer Science — Amrita Vishwa Vidyapeetham (CGPA: 8.4)
+B.Tech Computer Science — Amrita Vishwa Vidyapeetham (Sem 5 CGPA: 8.39 / 10.0)
 
 | Platform | Link |
 |---|---|
