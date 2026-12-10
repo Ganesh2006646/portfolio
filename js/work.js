@@ -1,139 +1,139 @@
 /* =========================================
    WORK PAGE — Interactive Filter, Search,
-   Archive Drawer & Deep-Dive Case Modal
+   Archive Gallery & Deep-Dive Case Modal
    ========================================= */
 (function () {
   'use strict';
 
   const CASE_STUDIES = {
+    riceagent: {
+      title: 'RiceAgent Pro (v8.0.0) — #01 Personal Flagship',
+      badge: 'Offline-First Wholesale Logistics App',
+      problem: 'Wholesale rice distribution serving 150+ wholesalers and 120-quintal lorry dispatches stalled when warehouse laptops lost connectivity or synced manually.',
+      architecture: 'Flutter + Riverpod mobile app over local Drift (SQLite) ACID persistence with cached pricing, automated GST & tiered bulk-discount calculations, Excel variety/price sync, PDF invoice export, WhatsApp dispatch, and rotating local backups.',
+      outcome: 'Eliminated laptop dependency across low-connectivity field operations with zero downtime through v8.0.0.',
+      stack: ['Flutter', 'Dart', 'Drift (SQLite)', 'Riverpod', 'GST & Bulk Billing', 'Excel Sync'],
+      repo: 'https://github.com/Ganesh2006646/RICE_APP'
+    },
     pralaynetra: {
       title: 'PralayNetra · HydroShield (SIH 2026)',
-      badge: 'NTRO PS# SIH26161 · Geospatial & Physics Simulation',
-      problem: 'Rapid dam-break events leave downstream responders without timely inundation footprints or evacuation path prioritization across rugged terrain.',
-      architecture: 'React 19 + Vite 7 GIS frontend backed by Zustand state, Leaflet spatial overlays, Chart.js hydrographs, SPH + Delft3D hybrid inundation modelling, and automated Google Earth Engine validation.',
-      outcome: 'Produces interactive flood-depth timelines, critical infrastructure intersection alerts, and GeoJSON/GIS evacuation route exports.',
+      badge: 'NTRO PS# SIH26161 · Geospatial & Flood Simulation',
+      problem: 'Rapid dam-break events leave downstream responders without timely inundation footprints or evacuation corridor prioritization across terrain.',
+      architecture: 'React 19 + Vite 7 GIS dashboard backed by Zustand state, Leaflet overlays, Chart.js hydrographs, SPH + Delft3D hybrid inundation modelling, and automated Google Earth Engine validation.',
+      outcome: 'Produces interactive flood-depth timelines, critical asset overlays, and GIS evacuation route exports.',
       stack: ['React 19', 'Leaflet', 'Chart.js', 'Zustand', 'SPH + Delft3D', 'Google Earth Engine'],
       repo: 'https://github.com/Ganesh2006646/sih'
+    },
+    sutradhara: {
+      title: 'Sutradhara — Multi-Agent Account Orchestrator',
+      badge: 'Microsoft Agents League 2026 · Enterprise Agents Badge',
+      problem: 'University IT account reactivation requests queued 24–48 hours between policy lookups, manual checks, and ticket handoffs.',
+      architecture: '5-specialist multi-agent pipeline and orchestrator built on Node.js & Express with Azure AI Search RAG institutional policy citations, 8 structured tools, an 11-endpoint REST API, and PII/prompt-injection guardrails.',
+      outcome: 'Automated triage & policy-grounded reactivation decisions with a 100% pass rate across an 8-scenario automated evaluation harness.',
+      stack: ['Node.js', 'Express', 'Azure AI Search', 'RAG Guardrails', '8 Tools · 11 Endpoints', '100% Eval Pass'],
+      repo: 'https://github.com/Ganesh2006646/Agent-League-Hackathon---microsoft'
+    },
+    'rag-twin': {
+      title: 'Serverless RAG Digital Twin & Knowledge Graph',
+      badge: 'Live Portfolio AI Core · 399 Chunks · 109-Entity Graph',
+      problem: 'Static resumes hide system depth, while pure vector search misses fast-moving recent projects without offline re-embedding.',
+      architecture: 'Live $0/month Vercel Serverless RAG engine running in-memory cosine similarity over 399 pre-embedded chunks (58,861 tokens), a 109-entity / 110-relationship Knowledge Graph, lexical fusion over kb_updates.json, strict NDA guardrails, and SSE streaming.',
+      outcome: 'Answers deep architecture and credential questions instantaneously on portfolio pages with AbortController cancellation.',
+      stack: ['Python', 'Node.js Serverless', 'Gemini 2.5 Flash', '399 Vectors (58.8k tok)', '109-Entity KG', 'SSE'],
+      repo: 'https://github.com/Ganesh2006646/Personal-Rag-LLM-Chatbot'
     },
     pramana: {
       title: 'PRAMANA (प्रमाण) — Verifiable Proof-of-Work Platform',
       badge: 'Private Repo · System Architecture & Product Blueprint (Lead: Ganesh, w/ G R Balji & J Manesh)',
-      problem: 'University capstone reviews suffer from blind grading, last-minute commit dumps, and unverified student resumes that hide real code ownership.',
-      architecture: 'Next.js portal + Node API + FastAPI worker architecture using PostgreSQL/Prisma, Redis/BullMQ GitHub App webhooks, Tree-sitter AST scoring across 40+ languages, Winnowing + sentence-transformers/pgvector similarity detection, Cloudflare R2 storage, and Gemini Flash AI Viva question synthesis.',
-      outcome: 'v2.0 system blueprint targeting <10s webhook-to-dashboard latency, <500ms cross-team similarity lookup across 60-team cohorts, and NAAC/NBA/ABET accreditation export.',
-      stack: ['Next.js', 'Node.js', 'FastAPI', 'PostgreSQL + Prisma', 'Tree-sitter AST', 'pgvector', 'Redis / BullMQ', 'Gemini Flash']
-    },
-    sutradhara: {
-      title: 'Sutradhara — Microsoft Agent League 2026',
-      badge: '5-Agent Orchestrator · Azure AI Inference SDK',
-      problem: 'Enterprise tasks frequently stall between unstructured requests, stateful tool execution, evaluation checks, and human approvals.',
-      architecture: 'Orchestrates 5 specialized agents over Azure AI Inference SDK and MongoDB Atlas (with automatic in-memory fallback), exposing 8 function-calling tools, 11 REST API endpoints, an 8-scenario evaluation harness, and M365 declarative manifest / Adaptive Cards flows.',
-      outcome: 'Demonstrated deterministic tool dispatch, automated scenario grading, and modular multi-agent handoffs cleanly decoupled from UI channels.',
-      stack: ['Node.js', 'Azure AI Inference SDK', 'MongoDB Atlas', 'REST API', 'M365 Adaptive Cards', 'Eval Harness'],
-      repo: 'https://github.com/Ganesh2006646/Agent-League-Hackathon---microsoft'
-    },
-    riceagent: {
-      title: 'RiceAgent Pro (v8.0.0) — #01 Personal Flagship',
-      badge: 'Production Offline-First Distribution Platform',
-      problem: 'Wholesale family rice distribution relied on manual ledgers, delayed GST invoice generation, and network-dependent tools that failed inside warehouses.',
-      architecture: 'Flutter + Riverpod mobile architecture built over local Drift (SQLite) ACID storage with automated Excel import/export, GSTIN validation lookup, custom PDF invoice generation, and one-tap WhatsApp dispatch.',
-      outcome: 'In active production through v8.0.0 with zero data loss offline and end-to-end automated GST billing cycles.',
-      stack: ['Flutter', 'Dart', 'Drift (SQLite)', 'Riverpod', 'PDF Generation', 'GSTIN Workflow'],
-      repo: 'https://github.com/Ganesh2006646/RICE_APP'
+      problem: 'University capstone reviews suffer from blind grading, last-minute commit dumps, and unverified resumes hiding real code ownership.',
+      architecture: 'Next.js + Node API + FastAPI worker blueprint backed by PostgreSQL/Prisma, Redis/BullMQ GitHub webhooks, Tree-sitter AST scoring across 40+ languages, Winnowing + sentence-transformers/pgvector similarity auditing, Cloudflare R2 storage, and Gemini Flash AI Viva questions.',
+      outcome: 'v2.0 system design targeting <10s webhook-to-dashboard latency, <500ms 60-team similarity queries, and NAAC/NBA/ABET export.',
+      stack: ['Next.js', 'Node.js', 'FastAPI', 'PostgreSQL + Prisma', 'Tree-sitter AST', 'pgvector', 'Redis / BullMQ']
     },
     vibecast: {
-      title: 'VibeCast — AI Agents Video Pipeline',
-      badge: 'Google × Kaggle 5-Day AI Agents Intensive Capstone (Co-built w/ Mouli)',
-      problem: 'Autonomous multi-step media generation pipelines fail silently or drift off-spec without structured tool boundaries and human approval checkpoints.',
-      architecture: 'Python backend pairing Google ADK 2.0 agent orchestration with FastMCP tool servers, FastAPI endpoints, schema guardrails, and interactive human approval gates.',
-      outcome: 'Verified by 39 automated unit tests alongside a working end-to-end video showcase.',
-      stack: ['Python', 'Google ADK 2.0', 'FastMCP', 'FastAPI', 'Pytest (39 Tests)'],
+      title: 'VibeCast — Guardrailed AI Video Pipeline',
+      badge: 'Google × Kaggle 5-Day AI Agents Intensive Capstone (w/ Mouli)',
+      problem: 'Multi-step AI video generation workflows fail silently or drift off-spec without typed tool boundaries and human approval checkpoints.',
+      architecture: 'Python engine pairing Google ADK 2.0 orchestration with FastMCP tool servers, FastAPI endpoints, schema guardrails, and human approval gates.',
+      outcome: 'Verified across 39 passing unit tests alongside a working video showcase.',
+      stack: ['Python', 'Google ADK 2.0', 'FastMCP', 'FastAPI', '39 Unit Tests'],
       repo: 'https://github.com/CM71103/VibeCast',
       demo: 'https://www.youtube.com/watch?v=fTuPoLYmGrM',
       demoLabel: 'Watch Video Demo'
     },
-    coride: {
-      title: 'CoRide — Verified Campus Train Buddy & Cab Pooling',
-      badge: 'Private Repo · Product & Privacy Architecture Blueprint (Amrita Vishwa Vidyapeetham)',
-      problem: 'Students arriving at Coimbatore hubs (CBE/PTJ/PGT/CJB) coordinate over noisy WhatsApp chats while facing unverified strangers, luggage mismatch, and ₹500–₹1,200+ solo cab fares.',
-      architecture: 'Next.js mobile-first PWA paired with Django + DRF + Channels backed by PostgreSQL and Redis. Enforces Amrita Outlook OTP verification, client-side IRCTC ERS QR parsing + raw PNR SHA-hashing (zero PNR stored), 3-tier matching (<500ms), WebCrypto E2EE chat (48h auto-delete), Same-Gender stealth toggle, and group survival transfer.',
-      outcome: '12-week 6-sprint blueprint designed to operate near ₹70–₹700/month Indian student startup cost while eliminating PNR privacy leakage.',
-      stack: ['Next.js PWA', 'Django + DRF + Channels', 'PostgreSQL', 'Redis', 'WebCrypto E2EE', 'Local PDF/QR Parsing']
-    },
     'wifi-localization': {
-      title: 'Wi-Fi Fingerprint Indoor Localization & Reliability Research',
-      badge: '23CSE301 Capstone + ICCCT2027 Paper (Co-authored w/ Rohini S)',
-      problem: 'Standard Wi-Fi RSSI benchmarks report artificially high accuracy on random splits while hiding severe degradation across time gaps, floor shifts, and client protocols.',
-      architecture: '3-track ML pipeline trained on 19,937 UJIndoorLoc samples (465 active WAPs + 5 engineered RSSI statistical features), evaluating KNN, SVM, Random Forest, HGB, and XGBoost across 3,988 held-out test samples and 20 IEEE diagnostic plots.',
-      outcome: 'Achieved R² = 0.9966 (KNN, RMSE 7.28m, MAE 2.06m) and F1 = 0.9937 (SVM), while proving floor accuracy drops 8.3–18.0 percentage points under temporal cross-protocol shifts.',
-      stack: ['Python', 'Scikit-Learn', 'XGBoost', 'UJIndoorLoc (19,937 rows)', '20 IEEE Figures'],
+      title: 'Wi-Fi Fingerprint Indoor Localization Using ML',
+      badge: 'Leakage-Free 3-Track ML Pipeline · 19,937 Samples',
+      problem: 'High-dimensional indoor RSSI readings suffer from signal variance and multi-floor ambiguity when models leak scaling statistics or under-tune hyperparameters.',
+      architecture: 'Leakage-free 3-track ML pipeline (10 Regressors, 10 Classifiers, Clustering) over 19,937 UJIndoorLoc samples (465 active WAPs, 5 engineered spatial RSSI features) optimized with GridSearchCV.',
+      outcome: 'Achieved R² = 0.9966 (RMSE 7.28 m, MAE 2.06 m) via KNN (k=5) coordinate regression and F1 = 0.9937 via SVM floor classification across 3,988 held-out test samples.',
+      stack: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy', 'GridSearchCV', 'R² = 0.9966'],
       repo: 'https://github.com/Ganesh2006646/Machine-Learning---Case-Study'
     },
-    'rag-twin': {
-      title: 'Personal RAG AI Digital Twin',
-      badge: 'Live Production Portfolio Engine · Hybrid RAG',
-      problem: 'Static portfolios force recruiters to dig for specific stack metrics, and pure vector stores lag behind fast-moving new hackathon builds when offline embeddings are unavailable.',
-      architecture: 'Vercel Node.js serverless SSE endpoint combining 3072-dim gemini-embedding-2 vectors (399 chunks) with deterministic lexical/BM25 retrieval over kb_updates.json, strict NDA/deprecation blocklists, AbortController cancellation, and role-aware visitor onboarding.',
-      outcome: 'Answers technical, experience, and metric queries in real time with verified links and zero factual leakage.',
-      stack: ['Node.js Serverless', 'Gemini 2.5 Flash', 'gemini-embedding-2', 'Hybrid BM25 + Vector', 'SSE Streaming'],
-      repo: 'https://github.com/Ganesh2006646/Personal-Rag-LLM-Chatbot'
+    execucode: {
+      title: 'ExecuCode — OpenEnv RL Code Grading Sandbox',
+      badge: 'Meta PyTorch OpenEnv Hackathon',
+      problem: 'Binary unit-test grading ignores algorithmic complexity, AST clarity, and iterative feedback needed by coding agents.',
+      architecture: 'FastAPI evaluation service managing containerized Docker execution, Python AST structural complexity analysis, OpenEnv interfaces, and Gemini feedback loops.',
+      outcome: 'Grades submissions across correctness, execution performance, and readability with actionable iterative diagnostics.',
+      stack: ['FastAPI', 'Docker', 'Python AST', 'OpenEnv', 'Gemini SDK'],
+      repo: 'https://github.com/Ganesh2006646/meta---hackathon'
     },
     'flip-wars': {
       title: 'Flip Wars — #02 Personal Flagship',
-      badge: 'DAA Game Theory & AI Search Engine',
-      problem: 'Exhaustive game tree search stalls on mid-game branching complexity unless paired with aggressive pruning and state caching.',
-      architecture: 'Java/JavaFX core ported to interactive web gameplay powered by depth-bounded Minimax, Alpha-Beta pruning, Zobrist hashing transposition tables, and a live AI move brain scanner visualization.',
-      outcome: 'Playable live directly in browser with visible real-time evaluation trees.',
+      badge: 'Adversarial Search Engine · Desktop + Live Web Play',
+      problem: 'Brute-force lookahead stalls in branching tactical games unless paired with aggressive tree pruning and state deduplication.',
+      architecture: 'Java/JavaFX core ported cleanly to browser gameplay using depth-bounded Minimax, Alpha-Beta pruning, Zobrist hashing transposition tables, and a live AI Brain Scanner move view.',
+      outcome: 'Responsive real-time AI opponent playable directly in browser with transparent move scoring.',
       stack: ['Java', 'JavaFX', 'Minimax', 'Alpha-Beta Pruning', 'Zobrist Hashing'],
       repo: 'https://github.com/Ganesh2006646/FLIP',
       demo: 'https://ganesh2006646.github.io/FLIP/',
       demoLabel: 'Play Live Game'
     },
-    execucode: {
-      title: 'ExecuCode — Meta PyTorch OpenEnv',
-      badge: 'RL Code Execution & AST Evaluation Sandbox',
-      problem: 'Single pass/fail unit tests ignore algorithmic complexity, structural readability, and progressive reward shaping needed for RL coding agents.',
-      architecture: 'FastAPI evaluation gateway orchestrating Docker execution containers, Python AST cyclomatic/depth analysis, OpenEnv environment interface, and Gemini multi-dimensional feedback.',
-      outcome: 'Delivers continuous reward vectors across correctness, execution runtime, and structural simplicity.',
-      stack: ['FastAPI', 'Docker', 'Python AST', 'OpenEnv', 'Gemini SDK'],
-      repo: 'https://github.com/Ganesh2006646/meta---hackathon'
-    },
     satyaraksha: {
       title: 'SatyaRaksha (सत्यरक्षा) — Zero-Knowledge Dead Man’s Switch',
       badge: 'Codorra Global Hackathon 2026',
-      problem: 'Whistleblowers face single-point key seizure and central server coercion when safeguarding sensitive public-interest disclosures.',
-      architecture: 'Client-side AES-256-GCM encryption splits keys via Shamir’s 2-of-3 secret sharing across independent SQLite relay nodes, gated by periodic ECDSA P-256 signed check-in heartbeats.',
-      outcome: 'Zero plaintext exposure at relay level while automating deterministic quorum reconstruction upon missed heartbeats.',
-      stack: ['React', 'Node.js', 'WebCrypto AES-256-GCM', 'Shamir 2-of-3 SSS', 'ECDSA P-256', 'SQLite'],
+      problem: 'Single-server whistleblower vaults remain vulnerable to coercion and central decryption seizure.',
+      architecture: 'Client-side AES-256-GCM encryption splits key shards via Shamir’s 2-of-3 secret sharing across independent SQLite relay nodes, gated by signed ECDSA P-256 periodic heartbeats.',
+      outcome: 'Enforces zero plaintext exposure at relay level with automated cryptographic quorum release upon missed check-ins.',
+      stack: ['React', 'Node.js', 'WebCrypto AES-256-GCM', 'Shamir 2-of-3', 'ECDSA P-256', 'SQLite'],
       repo: 'https://github.com/MANIDEEP2407-SYS/codorra'
     },
     'job-portal': {
-      title: 'Multi-Role Job Portal — Django MVT System',
-      badge: 'Production Backend & Normalized MySQL Architecture',
-      problem: 'Hiring workflows require strict separation between candidate applications, recruiter postings, email verification, and admin moderation.',
-      architecture: 'Django MVT application built on a 5-table normalized MySQL schema implementing email OTP onboarding, Django CSRF protection, role-scoped permissions, and AJAX status updates.',
-      outcome: 'Full end-to-end Candidate, Company, and Admin workflows backed by referential relational integrity.',
-      stack: ['Django MVT', 'Python', 'MySQL (5 Tables)', 'Email OTP', 'AJAX', 'CSRF Protection'],
+      title: 'Multi-Role Job Portal — Django MVT Platform',
+      badge: 'Normalized 5-Table SQL Schema · Email OTP & AJAX',
+      problem: 'Recruitment portals require strict separation between job seekers, employers, and moderation admins without slow full-page reloads.',
+      architecture: '3-portal Django MVT platform isolating Candidates, Companies, and Admins over a normalized 5-table relational schema with Email OTP verification, CSRF hardening, verified employer approvals, and AJAX CRUD flows.',
+      outcome: 'Delivered seamless reload-free application submission, CRUD posting, and centralized admin oversight.',
+      stack: ['Python', 'Django (MVT)', 'SQL (5-Table Schema)', 'Bootstrap', 'AJAX', 'Email OTP'],
       repo: 'https://github.com/Ganesh2006646/django-project-job-portal'
     },
+    coride: {
+      title: 'CoRide — Campus Train Buddy & Cab Pooling',
+      badge: 'Private Repo · Product & Privacy Architecture Blueprint',
+      problem: 'Students coordinating Coimbatore arrivals in noisy chat groups struggle with unverified riders, luggage limits, and expensive solo campus cabs.',
+      architecture: 'Next.js mobile-first PWA + Django/DRF/Channels + PostgreSQL + Redis blueprint using Amrita Outlook OTP gating, local IRCTC ERS QR parsing with hashed PNR deduplication, <500ms 3-tier matching, and WebCrypto E2EE chat (48h auto-delete).',
+      outcome: 'Designed a 12-week student startup blueprint eliminating raw PNR storage while automating trusted Same-Train cab splits.',
+      stack: ['Next.js PWA', 'Django + DRF + Channels', 'PostgreSQL', 'Redis', 'WebCrypto E2EE']
+    },
     'stm32-radar': {
-      title: 'STM32 Radar Target Detection & Threat Alert System',
-      badge: '23CSE304 Embedded Systems · Bare-Metal CMSIS',
-      problem: 'HAL abstractions hide hardware timing mechanics needed for deterministic servo sweeping and low-latency ultrasonic/analog sensing.',
-      architecture: 'Bare-metal C programmed directly on CMSIS registers of STM32F401CCU6 (no HAL/RTOS), driving HC-SR04 ultrasonic ping timing, SG90 120° PWM sweeps, ADC threshold checks, UART packet streaming, and a companion Android alert APK.',
-      outcome: 'Verified live hardware sweeping and real-time mobile threat alerts on hardware demo video.',
+      title: 'STM32 Radar Target Detection & Threat Alert',
+      badge: '23CSE304 Embedded Firmware · Bare-Metal CMSIS',
+      problem: 'High-level HAL layers obscure peripheral timing determinism required for smooth ultrasonic radar sweeping and instant alert streaming.',
+      architecture: 'Bare-metal C programmed directly via CMSIS registers on STM32F401CCU6 (zero HAL/RTOS), driving HC-SR04 echo timing, SG90 120° PWM sweeps, ADC thresholds, UART frames, and a companion Android alert APK.',
+      outcome: 'Verified live hardware sweeping and real-time proximity threat notifications on video demo.',
       stack: ['Bare-Metal C (CMSIS)', 'STM32F401CCU6', 'HC-SR04', 'SG90 PWM', 'UART Telemetry', 'Android APK'],
       repo: 'https://github.com/Ganesh2006646/stm-32-based-target-detection-and-threat-alert-system',
       demo: 'https://youtu.be/lrETVZGZDfk',
       demoLabel: 'Watch Hardware Demo'
     },
     microplastics: {
-      title: 'Global Marine Microplastic Pollution Analytics',
-      badge: 'CSE355 Data Visualization · 30/30 Rubric Score',
-      problem: 'Multi-decade oceanographic sampling tables exhibit skewed unit formats and missing spatial hierarchy needed for policy comparisons.',
-      architecture: 'Python NOAA NCEI cleansing & normalization pipeline feeding a dimensional Power BI star schema across 29,076 records spanning 1972–2026.',
-      outcome: 'Earned full 30/30 evaluation score with ocean-basin hot-spot decomposition and temporal density trends.',
-      stack: ['Python EDA', 'Power BI', 'Star Schema Modeling', 'NOAA NCEI (29,076 rows)'],
+      title: 'Global Marine Microplastics Power BI & WebGL Suite',
+      badge: 'CSE355 Evaluation · 30/30 Score',
+      problem: 'Decades of disparate oceanographic sampling tables needed dimensional modeling and visual clarity for basin-level comparisons.',
+      architecture: 'Star-Schema Power BI suite (1 Fact table, 6 Dimensions, 15+ DAX measures) paired with Python cleaning and an interactive WebGL globe dashboard across 29,076 NOAA NCEI records (1972–2026).',
+      outcome: 'Scored a full 30/30 on course evaluation with interactive ocean-basin concentration slices.',
+      stack: ['Power BI (DAX)', 'Star Schema (1F / 6D)', 'Python', 'WebGL', '29,076 NOAA Records'],
       repo: 'https://github.com/Ganesh2006646/data_visualization'
     }
   };
@@ -150,7 +150,7 @@
     const archiveItems = Array.from(document.querySelectorAll('#workArchiveGrid .archive-card'));
     const archiveToggle = document.getElementById('toggleArchiveBtn');
     const archiveGrid = document.getElementById('workArchiveGrid');
-    let userExpandedArchive = false;
+    let userExpandedArchive = true;
 
     function applyFilterAndSearch() {
       const q = searchQuery.trim().toLowerCase();
@@ -160,9 +160,7 @@
       flagshipItems.forEach((item) => {
         const cat = item.dataset.category || '';
         const text = (item.dataset.search || item.textContent || '').toLowerCase();
-        const catMatch = activeCategory === 'all' || cat === activeCategory;
-        const searchMatch = !q || text.includes(q);
-        const show = catMatch && searchMatch;
+        const show = (activeCategory === 'all' || cat === activeCategory) && (!q || text.includes(q));
         item.classList.toggle('is-hidden', !show);
         if (show) {
           item.classList.add('visible');
@@ -174,9 +172,7 @@
       archiveItems.forEach((card) => {
         const cat = card.dataset.category || '';
         const text = (card.dataset.search || card.textContent || '').toLowerCase();
-        const catMatch = activeCategory === 'all' || cat === activeCategory;
-        const searchMatch = !q || text.includes(q);
-        const show = catMatch && searchMatch;
+        const show = (activeCategory === 'all' || cat === activeCategory) && (!q || text.includes(q));
         card.style.display = show ? 'flex' : 'none';
         if (show) archiveVisible++;
       });
@@ -186,12 +182,12 @@
         archiveGrid.hidden = !shouldOpen;
         if (archiveToggle) {
           archiveToggle.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-          if (!hasConstraint) {
-            archiveToggle.textContent = userExpandedArchive
-              ? 'Collapse Engineering Archive'
-              : 'Show All 12 Archive Builds & Extensions (+12)';
+          if (hasConstraint) {
+            archiveToggle.textContent = `Extended Gallery Matches (${archiveVisible})`;
           } else {
-            archiveToggle.textContent = `Archive Matches Shown Below (${archiveVisible})`;
+            archiveToggle.textContent = userExpandedArchive
+              ? 'Collapse Extended Gallery (-12)'
+              : 'Expand Extended Gallery (+12)';
           }
         }
       }
@@ -199,11 +195,9 @@
       if (statusEl) {
         const totalVisible = flagshipVisible + archiveVisible;
         if (totalVisible === 0) {
-          statusEl.textContent = `No builds matched "${searchQuery}". Try clearing the search or switching domain tabs.`;
-        } else if (hasConstraint) {
-          statusEl.textContent = `Showing ${totalVisible} matching builds (${flagshipVisible} flagship, ${archiveVisible} archive).`;
+          statusEl.textContent = `No builds matched "${searchQuery}". Try clearing search or switching domains.`;
         } else {
-          statusEl.textContent = `Showing ${flagshipVisible} curated flagship builds upfront · ${archiveVisible} additional verified builds ready in archive (26 total).`;
+          statusEl.textContent = `Showing ${totalVisible} verified builds (${flagshipVisible} flagship spotlight · ${archiveVisible} extended archive).`;
         }
       }
     }
@@ -234,7 +228,6 @@
       });
     }
 
-    /* Deep-link via URL hash (#vibecast, #autofeed, etc.) */
     if (window.location.hash) {
       const targetId = window.location.hash.slice(1);
       const targetEl = document.getElementById(targetId);
@@ -335,9 +328,7 @@
       });
     }
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && backdrop && !backdrop.hidden) {
-        closeModal();
-      }
+      if (e.key === 'Escape' && backdrop && !backdrop.hidden) closeModal();
     });
   }
 

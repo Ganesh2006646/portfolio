@@ -53,10 +53,9 @@ function initCursor() {
   let ringX = 0, ringY = 0;
   let dotX = 0, dotY = 0;
 
-  // Smooth sensitivity — tuned for smoke & gas ball feel
-  // Lower values = more drift/lag (smoky), higher = snappier
-  const RING_LERP = 0.045;  // outer smoke — heavy drift
-  const DOT_LERP = 0.12;    // gas core — soft but responsive
+  // Smooth sensitivity — crisp low-lag tracking
+  const RING_LERP = 0.22;  // outer ring — responsive follow
+  const DOT_LERP = 0.48;   // inner core — fast & snappy
 
   document.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;

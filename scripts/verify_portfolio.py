@@ -23,6 +23,7 @@ FORBIDDEN_PATTERNS = [
     (r'\b8\.4\s*cgpa\b|\bcgpa[^0-9]*8\.4\b', 'Stale 8.4 CGPA leaked (verified Sem 5 CGPA is 8.39)'),
     (r'codsoft_task1\.git|codsoft_task2\.git', 'Stale CodSoft git URL found (use CODSOFT / codesoft_task2)'),
     (r'github\.com/Ganesh2006646/(?:ProjectX|project-alpha)', 'Dead/private 404 GitHub repo link exposed publicly'),
+    (r'\b(iccct|iccct2027|research paper|manuscript|first author|co-author|pathways to sustainable|20 ieee)\b', 'Research paper reference leaked'),
 ]
 
 VOID_ELEMENTS = {

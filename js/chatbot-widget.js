@@ -16,16 +16,16 @@
   const ALL_PROMPTS = [
     "Tell me about PralayNetra (SIH 2026)",
     "How does PRAMANA v2.0 score contributions?",
-    "Explain Sutradhara & Microsoft Agent League",
-    "What did Ganesh find in the ICCCT2027 Wi-Fi study?",
-    "Walk through Team TRIVOK & Live-in-Labs fieldwork",
+    "Explain Sutradhara & Azure AI Search RAG",
+    "How did the Wi-Fi Localization ML pipeline hit R² = 0.9966?",
+    "Walk through Team TRIVOK & Live-in-Labs AIoT work",
     "What is RiceAgent Pro v8.0.0?",
     "Tell me about VibeCast (Kaggle AI Agents)",
     "How does CoRide protect student PNR privacy?",
     "What is Ganesh's Sem 5 CGPA & Amazon MLSS background?",
     "Explain the Swasti Parivartan backend internship",
     "Tell me about STM32 bare-metal radar hardware",
-    "How does this Hybrid RAG AI Twin work?"
+    "How does this Hybrid RAG AI Twin & Knowledge Graph work?"
   ];
 
   // Shuffle and pick 4 random prompts each time
@@ -58,11 +58,11 @@
 
   // ---- CONTEXTUAL FOLLOW-UP SUGGESTIONS ----
   const FOLLOW_UP_MAP = [
-    { keywords: ['project', 'pralaynetra', 'pramana', 'sutradhara', 'vibecast', 'coride', 'riceagent', 'execucode', 'flip', 'hackathon'], prompts: ['Show his ICCCT2027 ML research paper', 'Explain his 20-skill tech stack', 'What internships has Ganesh completed?'] },
+    { keywords: ['project', 'pralaynetra', 'pramana', 'sutradhara', 'vibecast', 'coride', 'riceagent', 'execucode', 'flip', 'hackathon'], prompts: ['Show the Wi-Fi Localization ML pipeline', 'Explain his 20-skill tech stack', 'What internships has Ganesh completed?'] },
     { keywords: ['skill', 'stack', 'python', 'django', 'fastapi', 'react', 'flutter', 'postgresql', 'stm32', 'ai'], prompts: ['Which projects use Django or FastAPI?', 'What is his STM32 radar build?', 'Show verified certifications'] },
-    { keywords: ['experience', 'intern', 'work', 'swasti', 'codsoft', 'trivok', 'research', 'nda'], prompts: ['Tell me about Live-in-Labs Team TRIVOK', 'What did he ship at CodSoft?', 'Show his Sem 5 CGPA & coursework'] },
+    { keywords: ['experience', 'intern', 'work', 'swasti', 'codsoft', 'trivok', 'fieldwork', 'nda'], prompts: ['Tell me about Live-in-Labs Team TRIVOK', 'What did he ship at CodSoft?', 'Show his Sem 5 CGPA & coursework'] },
     { keywords: ['contact', 'email', 'reach', 'connect', 'hire', 'linkedin', 'leetcode', 'github'], prompts: ['Show his LeetCode & CodeChef stats', 'Where does he study?', 'Walk through top 3 flagship builds'] },
-    { keywords: ['education', 'college', 'amrita', 'cgpa', '8.39', 'amazon', 'mlss', 'ibm', 'credly'], prompts: ['Tell me about Amazon MLSS 2026', 'What research papers did he write?', 'Show SIH 2026 & Agent League projects'] },
+    { keywords: ['education', 'college', 'amrita', 'cgpa', '8.39', 'amazon', 'mlss', 'ibm', 'credly', 'iitm'], prompts: ['Tell me about Amazon MLSS 2026', 'Show IITM SWAYAM CIDC & Scaler certs', 'Show SIH 2026 & Agent League projects'] },
   ];
 
   function getFollowUps(userText, botText) {

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgImp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090A12"/>
+      <stop offset="100%" stop-color="#17122B"/>
+    </linearGradient>
+    <linearGradient id="barViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6C3CE1"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="18" fill="url(#bgImp)"/>
+  <rect x="28" y="24" width="744" height="50" rx="12" fill="#131524" stroke="rgba(255,255,255,0.1)"/>
+  <text x="50" y="54" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="16" font-weight="700">ImpactFlow — MERN Contribution &amp; Ranking Platform</text>
+  <rect x="612" y="36" width="140" height="26" rx="13" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.4)"/>
+  <text x="682" y="53" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">LIVE DEMO DEPLOYED</text>
+  <!-- Left Card: Merge Sort Leaderboard -->
+  <rect x="28" y="92" width="440" height="378" rx="14" fill="#121422" stroke="rgba(255,255,255,0.1)"/>
+  <text x="48" y="122" fill="#22D3EE" font-family="monospace" font-size="11" font-weight="700">LIVE CONTRIBUTION LEADERBOARD · MERGE SORT ENGINE</text>
+  <g font-family="system-ui,sans-serif" font-size="13">
+    <text x="48" y="162" fill="#FFFFFF" font-weight="700">1. Team Core API &amp; Rubric Sync</text>
+    <text x="428" y="162" text-anchor="end" fill="#34D399" font-family="monospace" font-weight="700">96.4 pts</text>
+    <rect x="48" y="172" width="380" height="12" rx="6" fill="rgba(255,255,255,0.07)"/>
+    <rect x="48" y="172" width="364" height="12" rx="6" fill="url(#barViolet)"/>
+
+    <text x="48" y="220" fill="#FFFFFF" font-weight="700">2. Frontend Dashboard &amp; Graph Views</text>
+    <text x="428" y="220" text-anchor="end" fill="#22D3EE" font-family="monospace" font-weight="700">88.0 pts</text>
+    <rect x="48" y="230" width="380" height="12" rx="6" fill="rgba(255,255,255,0.07)"/>
+    <rect x="48" y="230" width="320" height="12" rx="6" fill="#22D3EE"/>
+
+    <text x="48" y="278" fill="#FFFFFF" font-weight="700">3. Automated Test &amp; Docs Rubric</text>
+    <text x="428" y="278" text-anchor="end" fill="#B794F6" font-family="monospace" font-weight="700">81.5 pts</text>
+    <rect x="48" y="288" width="380" height="12" rx="6" fill="rgba(255,255,255,0.07)"/>
+    <rect x="48" y="288" width="290" height="12" rx="6" fill="#B794F6"/>
+
+    <text x="48" y="336" fill="#FFFFFF" font-weight="700">4. Cross-Cohort Similarity Audit</text>
+    <text x="428" y="336" text-anchor="end" fill="#34D399" font-family="monospace" font-weight="700">0.0% Dup</text>
+    <rect x="48" y="346" width="380" height="12" rx="6" fill="rgba(255,255,255,0.07)"/>
+    <rect x="48" y="346" width="380" height="12" rx="6" fill="#34D399"/>
+  </g>
+  <rect x="48" y="388" width="398" height="60" rx="10" fill="rgba(108,60,225,0.12)" stroke="rgba(183,148,246,0.25)"/>
+  <text x="64" y="414" fill="#F4F4F6" font-family="monospace" font-size="12" font-weight="700">Weighted Fairness Formula + O(n log n) Sort</text>
+  <text x="64" y="434" fill="#9898A8" font-family="monospace" font-size="11">MongoDB · Express · React · Node · Rubric Scoring</text>
+  <!-- Right KPI Stack -->
+  <rect x="488" y="92" width="284" height="180" rx="14" fill="#121422" stroke="rgba(255,255,255,0.1)"/>
+  <text x="510" y="122" fill="#B794F6" font-family="monospace" font-size="11" font-weight="700">SIMILARITY INDEX</text>
+  <circle cx="630" cy="196" r="52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12"/>
+  <circle cx="630" cy="196" r="52" fill="none" stroke="#34D399" stroke-width="12" stroke-dasharray="295 330" stroke-linecap="round" transform="rotate(-90 630 196)"/>
+  <text x="630" y="201" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="22" font-weight="800">97.8%</text>
+  <rect x="488" y="290" width="284" height="180" rx="14" fill="#121422" stroke="rgba(255,255,255,0.1)"/>
+  <text x="510" y="322" fill="#22D3EE" font-family="monospace" font-size="11" font-weight="700">EVALUATION MODULES</text>
+  <text x="510" y="354" fill="#F4F4F6" font-family="system-ui,sans-serif" font-size="14" font-weight="600">• Rubric Weight Sliders</text>
+  <text x="510" y="384" fill="#F4F4F6" font-family="system-ui,sans-serif" font-size="14" font-weight="600">• Team Activity Telemetry</text>
+  <text x="510" y="414" fill="#F4F4F6" font-family="system-ui,sans-serif" font-size="14" font-weight="600">• Plagiarism Similarity Flag</text>
+  <text x="510" y="444" fill="#9898A8" font-family="monospace" font-size="11">impact-flow-frontend.onrender.com</text>
+</svg>

@@ -43,8 +43,8 @@
       name: 'RAG & Vectors',
       color: '#22D3EE',
       group: 'ai',
-      level: 'Hybrid Semantic + Lexical Engine',
-      summary: 'Combines gemini-embedding-2 cosine retrieval with BM25 lexical fusion, chunk blocklists, and pgvector semantic auditing.',
+      level: 'Hybrid Vector + Knowledge Graph',
+      summary: 'Powers $0/mo Vercel RAG over 399 chunks (58,861 tokens), a 109-entity/110-edge Knowledge Graph, and Azure AI Search / pgvector pipelines.',
       projects: [
         { label: 'AI Digital Twin', href: 'work.html#rag-twin' },
         { label: 'PRAMANA (Blueprint)', href: 'work.html#pramana' }
@@ -78,8 +78,8 @@
       name: 'Azure AI SDK',
       color: '#60A5FA',
       group: 'ai',
-      level: '5-Agent Orchestration',
-      summary: '8 function-calling tools, 11 REST endpoints, and M365 declarative manifest / Adaptive Card workflows in Sutradhara.',
+      level: '5-Agent Orchestration · 100% Eval',
+      summary: 'Powers Sutradhara across Azure AI Search RAG, 8 structured tools, 11 REST endpoints, and an 8-scenario test harness.',
       projects: [
         { label: 'Sutradhara', href: 'work.html#sutradhara' }
       ]
@@ -90,9 +90,9 @@
       color: '#3776AB',
       group: 'fullstack',
       level: 'Primary Language · 4+ Years',
-      summary: 'Backend microservices, AST code analyzers, Scikit-Learn localization pipelines, Playwright/H5P scripts, and NDA engineering.',
+      summary: 'Backend microservices, AST code analyzers, Scikit-Learn localization pipelines, H5P parsers, and NDA engineering.',
       projects: [
-        { label: 'Wi-Fi Localization (ICCCT2027)', href: 'work.html#wifi-localization' },
+        { label: 'Wi-Fi Localization ML', href: 'work.html#wifi-localization' },
         { label: 'ExecuCode', href: 'work.html#execucode' },
         { label: 'Multi-Role Job Portal', href: 'work.html#job-portal' }
       ]
@@ -164,10 +164,10 @@
       name: 'Scikit-Learn',
       color: '#F59E0B',
       group: 'data',
-      level: 'ML Benchmarking · ICCCT2027',
-      summary: '3-track UJIndoorLoc ML study across 19,937 samples: R² = 0.9966 KNN positioning & F1 = 0.9937 SVM floor classification.',
+      level: 'Applied ML · 19,937-Row Pipeline',
+      summary: 'Leakage-free 3-track UJIndoorLoc ML pipeline achieving R² = 0.9966 (KNN, RMSE 7.28m) & F1 = 0.9937 (SVM) on 3,988 test rows.',
       projects: [
-        { label: 'Wi-Fi Localization (ICCCT2027)', href: 'work.html#wifi-localization' },
+        { label: 'Wi-Fi Localization ML', href: 'work.html#wifi-localization' },
         { label: 'CycleScope Analytics', href: 'work.html#cyclescope' }
       ]
     },
@@ -180,7 +180,7 @@
       summary: 'Feature-engineered 465 active WAP RSSI vectors and processed 29,076 NOAA microplastic records (1972–2026).',
       projects: [
         { label: 'Marine Microplastics BI', href: 'work.html#microplastics' },
-        { label: 'Wi-Fi Localization', href: 'work.html#wifi-localization' }
+        { label: 'Wi-Fi Localization ML', href: 'work.html#wifi-localization' }
       ]
     },
     {
@@ -212,11 +212,11 @@
       name: 'STM32 / ESP32 (C)',
       color: '#EF4444',
       group: 'systems',
-      level: 'Bare-Metal CMSIS · Live-in-Labs®',
-      summary: 'Direct register-level CMSIS firmware for STM32F401CCU6 radar sweep (zero HAL/RTOS) and ESP32 GPIO water dispensers.',
+      level: 'Bare-Metal CMSIS · AIoT Sensing',
+      summary: 'Direct register-level CMSIS firmware for STM32F401CCU6 radar sweep (zero HAL/RTOS) and ESP32 AIoT RFID/flow water monitoring.',
       projects: [
         { label: 'STM32 Radar Detector', href: 'work.html#stm32-radar' },
-        { label: 'Team TRIVOK Field System', href: 'journey.html#chapter-04' }
+        { label: 'Team TRIVOK AIoT System', href: 'journey.html#chapter-02' }
       ]
     },
     {

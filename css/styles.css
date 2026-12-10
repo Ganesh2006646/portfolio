@@ -167,10 +167,10 @@ ol {
   filter: blur(8px);
   mix-blend-mode: screen;
   transform: translate(-50%, -50%);
-  transition: width 0.6s var(--transition-smooth),
-    height 0.6s var(--transition-smooth),
-    filter 0.5s ease,
-    opacity 0.4s ease;
+  transition: width 0.22s var(--transition-smooth),
+    height 0.22s var(--transition-smooth),
+    filter 0.2s ease,
+    opacity 0.2s ease;
   animation: smoke-drift 4s ease-in-out infinite;
   will-change: left, top, width, height, filter;
   opacity: 0.9;
@@ -192,10 +192,10 @@ ol {
   transform: translate(-50%, -50%);
   filter: blur(2px);
   mix-blend-mode: screen;
-  transition: width 0.5s var(--transition-smooth),
-    height 0.5s var(--transition-smooth),
-    filter 0.4s ease,
-    opacity 0.4s ease;
+  transition: width 0.16s var(--transition-smooth),
+    height 0.16s var(--transition-smooth),
+    filter 0.16s ease,
+    opacity 0.2s ease;
   animation: gas-breathe 3s ease-in-out infinite;
   will-change: left, top;
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.15),
@@ -2118,7 +2118,7 @@ ol {
 
 .experience-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.35rem;
 }
 
@@ -2829,7 +2829,10 @@ a.recognition-badge:hover {
 .work-item-image {
   border-radius: 1rem;
   overflow: hidden;
-  aspect-ratio: 16/11;
+  aspect-ratio: 16/10;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  background: #0F111A;
 }
 
 .work-item-image img {
@@ -3180,13 +3183,47 @@ a.recognition-badge:hover {
 }
 
 .archive-card {
-  padding: 1.5rem;
-  border-radius: 10px;
+  border-radius: 14px;
   border: 1px solid rgba(15, 23, 42, 0.12);
   background: #ffffff;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  transition: transform 0.3s var(--transition-smooth), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.archive-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(91, 33, 182, 0.32);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+}
+
+.archive-card-media {
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #0F111A;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.archive-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--transition-smooth);
+}
+
+.archive-card:hover .archive-card-media img {
+  transform: scale(1.04);
+}
+
+.archive-card-body {
+  padding: 1.35rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
 }
 
 .archive-card h4 {
@@ -3198,12 +3235,15 @@ a.recognition-badge:hover {
 
 .archive-card-meta {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 600;
   color: #5B21B6;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .archive-card p {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: #3F4454;
   line-height: 1.55;
   flex: 1;
@@ -4656,7 +4696,11 @@ body.entry-ready .hero-actions {
 
 .nav-link[aria-current="page"] span:first-child,
 .mobile-menu a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--accent-text);
+}
+
+.light-mode .nav-link[aria-current="page"] span:first-child {
+  color: #5B21B6;
 }
 
 .mobile-menu {

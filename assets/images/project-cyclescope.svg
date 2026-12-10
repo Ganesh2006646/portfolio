@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgCyc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080B12"/>
+      <stop offset="100%" stop-color="#0C1726"/>
+    </linearGradient>
+    <linearGradient id="areaCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(34,211,238,0.35)"/>
+      <stop offset="100%" stop-color="rgba(34,211,238,0)"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="18" fill="url(#bgCyc)"/>
+  <rect x="28" y="24" width="744" height="50" rx="12" fill="#101827" stroke="rgba(255,255,255,0.1)"/>
+  <text x="50" y="54" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="16" font-weight="700">CycleScope — Bikeshare Demand &amp; Credit Risk Analytics</text>
+  <rect x="614" y="36" width="138" height="26" rx="13" fill="rgba(34,211,238,0.15)" stroke="rgba(34,211,238,0.4)"/>
+  <text x="683" y="53" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="11" font-weight="700">POWER BI + PYTHON</text>
+  <!-- Top 2 KPI Cards -->
+  <rect x="28" y="92" width="362" height="92" rx="12" fill="#101827" stroke="rgba(34,211,238,0.22)"/>
+  <text x="48" y="120" fill="#22D3EE" font-family="monospace" font-size="11" font-weight="700">CAPITAL BIKESHARE RECORDS</text>
+  <text x="48" y="160" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="30" font-weight="800">17,379 Rows</text>
+  <text x="240" y="158" fill="#34D399" font-family="monospace" font-size="12">ML Hourly Demand</text>
+  <rect x="410" y="92" width="362" height="92" rx="12" fill="#101827" stroke="rgba(183,148,246,0.22)"/>
+  <text x="430" y="120" fill="#B794F6" font-family="monospace" font-size="11" font-weight="700">CREDIT RISK PORTFOLIO</text>
+  <text x="430" y="160" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="30" font-weight="800">30,000 Rows</text>
+  <text x="612" y="158" fill="#FBBF24" font-family="monospace" font-size="12">Default Risk Scoring</text>
+  <!-- Chart Canvas -->
+  <rect x="28" y="202" width="744" height="268" rx="14" fill="#101827" stroke="rgba(255,255,255,0.1)"/>
+  <text x="50" y="232" fill="#9898A8" font-family="monospace" font-size="11">TIME-SERIES DEMAND FORECASTING &amp; CALIBRATION CURVES</text>
+  <path d="M54 410 L130 375 L205 385 L280 315 L355 335 L430 275 L505 292 L580 245 L655 268 L740 238 L740 432 L54 432 Z" fill="url(#areaCyan)"/>
+  <path d="M54 410 L130 375 L205 385 L280 315 L355 335 L430 275 L505 292 L580 245 L655 268 L740 238" fill="none" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M54 422 L130 400 L205 408 L280 368 L355 380 L430 342 L505 352 L580 322 L655 330 L740 305" fill="none" stroke="#34D399" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="54" y="454" fill="#9898A8" font-family="monospace" font-size="11">Native Power BI Visuals · Python Zero-Dep HTTP Live Web Dashboard · GitHub Pages Deploy</text>
+</svg>

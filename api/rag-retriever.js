@@ -3,7 +3,7 @@ const vectors = require('../data/vectors.json');
 const kbUpdates = require('../data/kb_updates.json');
 
 /* Hard deprecation & NDA safety denylist over legacy vectors.json chunks */
-const BLOCKED_CHUNK_PATTERN = /\b(bizfirst|browserhub|sanatan|sanatanseva|unlox|ai\s*pioneers|1st\s*place.*dispute|2nd\s*place.*rice|3rd\s*place.*flip)\b/i;
+const BLOCKED_CHUNK_PATTERN = /\b(bizfirst|browserhub|sanatan|sanatanseva|unlox|ai\s*pioneers|iccct|iccct2027|research\s*paper|manuscript|first\s*author|ieee\s*figure|pathways\s*to\s*sustainable|1st\s*place.*dispute|2nd\s*place.*rice|3rd\s*place.*flip)\b/i;
 
 function isBlockedChunk(payload) {
   if (!payload) return true;
@@ -44,7 +44,7 @@ function scoreLexicalKb(query) {
     }
 
     if (/(all|list|flagship|project|build|portfolio|work)/i.test(qLower) && entry.category === 'projects') hits += 2.5;
-    if (/(experience|intern|work|job|swasti|codsoft|trivok|research)/i.test(qLower) && entry.category === 'experience') hits += 2.5;
+    if (/(experience|intern|work|job|swasti|codsoft|trivok|fieldwork|aiot)/i.test(qLower) && entry.category === 'experience') hits += 2.5;
     if (/(cgpa|grade|amrita|education|leetcode|codechef|profile|contact|email|linkedin)/i.test(qLower) && entry.category === 'identity') hits += 2.8;
     if (/(cert|amazon|mlss|ibm|coursera|isro|kdsh|award|honor)/i.test(qLower) && entry.category === 'achievements') hits += 2.8;
 

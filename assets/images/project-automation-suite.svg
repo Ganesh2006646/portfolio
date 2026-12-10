@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgAuto" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090910"/>
+      <stop offset="100%" stop-color="#151024"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="18" fill="url(#bgAuto)"/>
+  <rect x="28" y="24" width="744" height="50" rx="12" fill="#131422" stroke="rgba(255,255,255,0.1)"/>
+  <text x="50" y="54" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Browser Extensions &amp; Workflow Suite (MV3 · n8n · Make)</text>
+  <rect x="598" y="36" width="154" height="26" rx="13" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)"/>
+  <text x="675" y="53" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">5★ ON GITHUB · MV3</text>
+  <!-- 3 Extension & Pipeline Nodes -->
+  <rect x="28" y="98" width="234" height="226" rx="14" fill="#141526" stroke="rgba(183,148,246,0.35)"/>
+  <text x="48" y="130" fill="#B794F6" font-family="monospace" font-size="11" font-weight="700">CHROME EXTENSION MV3</text>
+  <text x="48" y="160" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="20" font-weight="800">AutoFeed v2.0</text>
+  <text x="48" y="190" fill="#A1A1B0" font-family="system-ui,sans-serif" font-size="13">• Course &amp; TLP auto-fill</text>
+  <text x="48" y="214" fill="#A1A1B0" font-family="system-ui,sans-serif" font-size="13">• Cross-tab Outlook OTP</text>
+  <text x="48" y="238" fill="#A1A1B0" font-family="system-ui,sans-serif" font-size="13">• 5 GitHub Stars</text>
+  <rect x="48" y="266" width="194" height="36" rx="8" fill="rgba(52,211,153,0.15)"/>
+  <text x="145" y="289" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="12" font-weight="700">VERIFIED OTP BRIDGE</text>
+
+  <rect x="283" y="98" width="234" height="226" rx="14" fill="#141526" stroke="rgba(34,211,238,0.35)"/>
+  <text x="303" y="130" fill="#22D3EE" font-family="monospace" font-size="11" font-weight="700">MV3 + PYTHON H5P PARSER</text>
+  <text x="303" y="160" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="20" font-weight="800">Swayam-Auto v6.2</text>
+  <text x="303" y="190" fill="#A1A1B0" font-family="system-ui,sans-serif" font-size="13">• SWAYAM quiz bridge</text>
+  <text x="303" y="214" fill="#A1A1B0" font-family="system-ui,sans-serif" font-size="13">• Interactive H5P DOM</text>
+  <text x="303" y="238" fill="#A1A1B0" font-family="system-ui,sans-serif" font-size="13">• Modular page script</text>
+  <rect x="303" y="266" width="194" height="36" rx="8" fill="rgba(34,211,238,0.15)"/>
+  <text x="400" y="289" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="12" font-weight="700">DOM + H5P EXTRACTOR</text>
+
+  <rect x="538" y="98" width="234" height="226" rx="14" fill="#141526" stroke="rgba(251,191,36,0.35)"/>
+  <text x="558" y="130" fill="#FBBF24" font-family="monospace" font-size="11" font-weight="700">PAYLOAD VERIFIER · 5–7S</text>
+  <text x="558" y="160" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="20" font-weight="800">TAG-FastSubmit</text>
+  <text x="558" y="190" fill="#A1A1B0" font-family="system-ui,sans-serif" font-size="13">• Reorders 8 TAG choices</text>
+  <text x="558" y="214" fill="#A1A1B0" font-family="system-ui,sans-serif" font-size="13">• Verifies POST body</text>
+  <text x="558" y="238" fill="#A1A1B0" font-family="system-ui,sans-serif" font-size="13">• Halts on mismatch</text>
+  <rect x="558" y="266" width="194" height="36" rx="8" fill="rgba(251,191,36,0.15)"/>
+  <text x="655" y="289" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="12" font-weight="700">POST CHECK PASSED</text>
+
+  <!-- n8n & Make Footer Flow -->
+  <rect x="28" y="346" width="744" height="124" rx="14" fill="#121320" stroke="rgba(255,255,255,0.1)"/>
+  <text x="50" y="378" fill="#22D3EE" font-family="monospace" font-size="12" font-weight="700">n8n &amp; MAKE ORCHESTRATION PIPELINES</text>
+  <rect x="50" y="396" width="150" height="52" rx="10" fill="#1B1834" stroke="#6C3CE1"/>
+  <text x="125" y="427" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="12">Webhook / GST</text>
+  <path d="M200 422 H245" stroke="#22D3EE" stroke-width="2.5"/>
+  <rect x="245" y="396" width="150" height="52" rx="10" fill="#142333" stroke="#22D3EE"/>
+  <text x="320" y="427" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="12">156-Item Sync</text>
+  <path d="M395 422 H440" stroke="#34D399" stroke-width="2.5"/>
+  <rect x="440" y="396" width="150" height="52" rx="10" fill="#112822" stroke="#34D399"/>
+  <text x="515" y="427" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="12">Email &amp; Sheets</text>
+  <path d="M590 422 H635" stroke="#B794F6" stroke-width="2.5"/>
+  <rect x="635" y="396" width="118" height="52" rx="10" fill="#1B1834" stroke="#B794F6"/>
+  <text x="694" y="427" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="12">WhatsApp Dispatch</text>
+</svg>
