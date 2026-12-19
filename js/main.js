@@ -397,6 +397,12 @@ function initNavigation() {
       mobileMenu.classList.toggle('active', isOpen);
       document.body.classList.toggle('menu-open', isOpen);
       document.body.style.overflow = isOpen ? 'hidden' : '';
+      const main = document.getElementById('main');
+      if (isOpen) {
+        main.setAttribute('inert', 'true');
+      } else {
+        main.removeAttribute('inert');
+      }
       hamburger.setAttribute('aria-expanded', String(isOpen));
       hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
       mobileMenu.setAttribute('aria-hidden', String(!isOpen));
@@ -410,6 +416,28 @@ function initNavigation() {
       link.addEventListener('click', () => {
         setMenuState(false);
       });
+    });
+
+    // Focus trap: keep Tab cycling inside the menu while open
+    mobileMenu.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        const focusable = mobileMenu.querySelectorAll(
+          'a[href], button, [tabindex]:not([tabindex="-1"])'
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
     });
 
     document.addEventListener('keydown', (e) => {

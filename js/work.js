@@ -250,10 +250,12 @@
     const titleEl = document.getElementById('workModalTitle');
     const badgeEl = document.getElementById('workModalBadge');
     const bodyEl = document.getElementById('workModalBody');
+    const main = document.getElementById('main');
 
     function closeModal() {
       if (!backdrop) return;
       backdrop.hidden = true;
+      if (main) main.removeAttribute('inert');
       document.body.style.overflow = '';
       if (lastFocusedTrigger) {
         lastFocusedTrigger.focus();
@@ -305,9 +307,32 @@
       }
 
       backdrop.hidden = false;
+      if (main) main.setAttribute('inert', 'true');
       document.body.style.overflow = 'hidden';
       if (closeBtn) closeBtn.focus();
     }
+
+    // Focus trap: keep Tab cycling inside the modal dialog while open
+    backdrop.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        const focusable = backdrop.querySelectorAll(
+          'a[href], button, [tabindex]:not([tabindex="-1"])'
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    });
 
     document.querySelectorAll('[data-case-study]').forEach((btn) => {
       btn.addEventListener('click', () => openModal(btn.dataset.caseStudy, btn));
