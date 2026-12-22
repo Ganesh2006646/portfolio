@@ -253,3 +253,64 @@ def test_chat_panel_fits_mobile_viewport(browser):
     ctx.close()
     assert info["left"] >= -2 and info["top"] >= -2, f"Chat panel clipped at top/left: {info}"
     assert info["right"] <= info["vw"] + 2 and info["bottom"] <= info["vh"] + 2, f"Chat panel clipped at bottom/right: {info}"
+
+
+# ---------------- Task 8: reduced-motion parity ----------------
+
+def _reduced_page(browser, width=1440, height=900):
+    ctx = browser.new_context(viewport={"width": width, "height": height}, reduced_motion="reduce")
+    return ctx, ctx.new_page()
+
+
+def test_reduced_motion_nav_has_no_delay(browser):
+    """With reduced motion, page-transition nav links must navigate without the 520ms animation delay."""
+    import time as _time
+
+    ctx, page = _reduced_page(browser)
+    page.goto(BASE + "/index.html", wait_until="load")
+    page.wait_for_timeout(800)
+    start = _time.perf_counter()
+    page.evaluate("() => { const a = document.querySelector('a[data-transition][href=\"work.html\"]'); if (a) a.click(); }")
+    page.wait_for_url("**/work.html", timeout=5000, wait_until="commit")
+    elapsed_ms = (_time.perf_counter() - start) * 1000
+    ctx.close()
+    assert elapsed_ms < 400, f"Reduced-motion navigation took {elapsed_ms:.0f}ms (520ms animation delay still present)"
+
+
+def test_reduced_motion_hash_jump_is_instant(browser):
+    """With reduced motion, deep-link hash navigation on Work must jump instantly (no smooth scroll)."""
+    ctx, page = _reduced_page(browser)
+    page.goto(BASE + "/work.html#spectra-shield", wait_until="domcontentloaded")
+    page.wait_for_timeout(600)
+    info = page.evaluate(
+        """() => {
+          const el = document.getElementById('spectra-shield');
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { centerY: r.top + r.height / 2, vh: innerHeight };
+        }"""
+    )
+    ctx.close()
+    assert info is not None, "Deep-link target #spectra-shield should exist"
+    drift = abs(info["centerY"] - info["vh"] / 2)
+    assert drift < info["vh"] / 3, f"Hash target not centered promptly under reduced motion (drift {drift:.0f}px after 600ms — smooth scroll still running)"
+
+
+def test_reduced_motion_css_rests(browser):
+    """With reduced motion, CSS transitions/animations must be effectively off."""
+    ctx, page = _reduced_page(browser)
+    page.goto(BASE + "/index.html", wait_until="load")
+    page.wait_for_timeout(600)
+    info = page.evaluate(
+        """() => {
+          const btn = document.querySelector('a[data-transition]');
+          const marquee = document.querySelector('.marquee');
+          return {
+            btnTransition: btn ? parseFloat(getComputedStyle(btn).transitionDuration) : null,
+            marqueeAnim: marquee ? getComputedStyle(marquee).animationName : null,
+          };
+        }"""
+    )
+    ctx.close()
+    assert info["btnTransition"] is not None and info["btnTransition"] <= 0.001, f"Nav link transition should rest under reduced motion, got {info['btnTransition']}s"
+    assert info["marqueeAnim"] == "none", f"Marquee animation should be none under reduced motion, got {info['marqueeAnim']!r}"

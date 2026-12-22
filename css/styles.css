@@ -4334,7 +4334,12 @@ body.work-theme input:focus-visible {
   }
 
   .marquee {
-    animation: none;
+    animation: none !important;
+  }
+
+  .rag-chat-panel,
+  .rag-chat-trigger {
+    animation-duration: 0.01ms !important;
   }
 
   .loader {

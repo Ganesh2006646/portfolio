@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  const prefersReducedMotionWork = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const CASE_STUDIES = {
     riceagent: {
       title: 'RiceAgent Pro (v8.0.0) — #01 Personal Flagship',
@@ -236,9 +239,10 @@
           userExpandedArchive = true;
           applyFilterAndSearch();
         }
+        const reduced = prefersReducedMotionWork();
         setTimeout(() => {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 250);
+          targetEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        }, reduced ? 0 : 250);
       }
     }
 

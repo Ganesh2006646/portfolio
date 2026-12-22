@@ -469,6 +469,9 @@ function triggerPageTransition(href, routeName) {
   const transition = document.getElementById('pageTransition');
   if (!transition) { window.location.href = href; return; }
 
+  // Reduced motion: navigate immediately, no cover animation or delay
+  if (prefersReducedMotion()) { window.location.href = href; return; }
+
   const label = transition.querySelector('.route-name');
   if (label) label.textContent = routeName;
 
