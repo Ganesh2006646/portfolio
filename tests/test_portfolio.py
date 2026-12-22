@@ -528,3 +528,46 @@ def test_print_pdf_is_single_page(browser):
     counts = [int(m) for m in _re.findall(rb"/Count\s+(\d+)", pdf)]
     pages = max(counts) if counts else 0
     assert pages == 1, f"Print resume PDF should be exactly 1 page, got /Count values {counts}"
+
+
+# ---------------- Task 12: pinned frontend assets + package.json ----------------
+
+import json as _json
+import os as _os
+import re as _re
+
+
+def _read(rel):
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    with open(_os.path.join(root, rel), encoding="utf-8") as f:
+        return f.read()
+
+
+def test_package_json_pins_frontend_versions():
+    """package.json must declare exact pinned versions for GSAP, SplitType, and Three.js."""
+    pkg = _json.loads(_read("package.json"))
+    deps = {}
+    deps.update(pkg.get("devDependencies", {}))
+    deps.update(pkg.get("dependencies", {}))
+    assert deps.get("gsap") == "3.12.5", f"gsap must be pinned 3.12.5, got {deps.get('gsap')!r}"
+    assert deps.get("split-type") == "0.3.4", f"split-type must be pinned 0.3.4, got {deps.get('split-type')!r}"
+    assert deps.get("three") in ("0.128.0", "r128"), f"three must be pinned to r128/0.128.0, got {deps.get('three')!r}"
+
+
+def test_all_cdn_scripts_pinned_with_integrity():
+    """Every CDN script tag on all pages must use an exact-version URL plus SRI integrity."""
+    for page in ("index.html", "work.html", "journey.html", "contact.html"):
+        html = _read(page)
+        tags = _re.findall(r'<script[^>]*src="https://[^"]+"[^>]*>', html)
+        assert tags, f"{page} should load CDN libraries"
+        for tag in tags:
+            assert 'integrity="sha384-' in tag, f"{page}: CDN script missing SRI integrity: {tag}"
+            assert 'crossorigin="anonymous"' in tag, f"{page}: CDN script missing crossorigin: {tag}"
+        assert 'unpkg.com/split-type' not in html, f"{page}: SplitType must be version-pinned"
+
+
+def test_split_type_url_is_pinned_everywhere():
+    """SplitType must reference split-type@0.3.4 on every page."""
+    for page in ("index.html", "work.html", "journey.html", "contact.html"):
+        html = _read(page)
+        assert "split-type@0.3.4" in html, f"{page}: expected split-type@0.3.4 pinned URL"

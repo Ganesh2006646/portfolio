@@ -1,8 +1,11 @@
 {
-  "name": "ganesh-portfolio",
-  "private": true,
+  "name": "ganesh-giridhar-portfolio",
   "version": "1.0.0",
-  "dependencies": {
-    "@google/generative-ai": "^0.24.1"
+  "private": true,
+  "description": "Static portfolio site (no build step). Frontend libraries are loaded from CDNs at the exact pinned versions below; HTML script tags carry matching SRI integrity hashes. This file declares those versions for auditing only — no install is required to run the site.",
+  "devDependencies": {
+    "gsap": "3.12.5",
+    "split-type": "0.3.4",
+    "three": "0.128.0"
   }
 }
