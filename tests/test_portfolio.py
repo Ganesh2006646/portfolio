@@ -184,3 +184,28 @@ def test_deck_hero_title_within_viewport_at_320(browser):
     ctx.close()
     assert info is not None, ".deck-hero-title should exist"
     assert info["right"] <= info["vw"] + 2, f".deck-hero-title right edge {info['right']:.0f} exceeds viewport {info['vw']}"
+
+
+# ---------------- Task 6: archive track fits narrow viewports ----------------
+
+@pytest.mark.parametrize("width", [320, 375])
+def test_archive_cards_fit_viewport(browser, width):
+    """Archive cards must render within 320-375px viewports without clipping or overflow."""
+    ctx = browser.new_context(viewport={"width": width, "height": 844})
+    page = ctx.new_page()
+    page.goto(BASE + "/work.html", wait_until="load")
+    page.wait_for_timeout(2000)
+    page.evaluate("() => document.getElementById('toggleArchiveBtn').scrollIntoView()")
+    page.wait_for_timeout(1200)
+    info = page.evaluate(
+        """() => {
+          const vw = window.innerWidth;
+          const cards = Array.from(document.querySelectorAll('#workArchiveGrid .archive-card'));
+          const offenders = cards.map(c => c.getBoundingClientRect()).filter(r => r.width > 0 && (r.right > vw + 2 || r.left < -2)).length;
+          return { count: cards.length, offenders, sw: document.documentElement.scrollWidth, vw };
+        }"""
+    )
+    ctx.close()
+    assert info["count"] > 0, "Archive cards should exist"
+    assert info["offenders"] == 0, f"{info['offenders']} archive cards extend beyond the {width}px viewport"
+    assert info["sw"] <= info["vw"] + 2, f"scrollWidth {info['sw']} exceeds viewport {info['vw']} at {width}px"
