@@ -132,3 +132,55 @@ def test_network_failure_offers_email_fallback(page):
     assert "submitted successfully" not in text, f"Form must not claim success on network failure, got {state['text']!r}"
     assert ("email" in text) or ("could not" in text), f"Form should offer the email fallback, got {state['text']!r}"
     assert "mailto:" in state["html"], "Fallback message should contain a mailto link"
+
+
+# ---------------- Task 5: mobile horizontal overflow ----------------
+
+def _settle(page):
+    """Wait for load animations/reveals to settle and scroll through the page."""
+    page.wait_for_timeout(2500)
+    page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+    page.wait_for_timeout(1200)
+    page.evaluate("() => window.scrollTo(0, 0)")
+    page.wait_for_timeout(800)
+
+
+@pytest.mark.parametrize("width", [320, 390])
+@pytest.mark.parametrize("url", ["/index.html", "/work.html", "/journey.html", "/contact.html"])
+def test_no_horizontal_overflow(browser, width, url):
+    """No page may scroll horizontally at 320-390px: scrollWidth <= viewport + 2."""
+    ctx = browser.new_context(viewport={"width": width, "height": 844})
+    page = ctx.new_page()
+    page.goto(BASE + url, wait_until="load")
+    _settle(page)
+    dims = page.evaluate("() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })")
+    ctx.close()
+    assert dims["sw"] <= dims["iw"] + 2, f"{url} at {width}px: scrollWidth {dims['sw']} > innerWidth {dims['iw']}"
+
+
+def test_bento_image_within_viewport_at_320(browser):
+    """The bento image cell must not force the grid wider than a 320px viewport."""
+    ctx = browser.new_context(viewport={"width": 320, "height": 844})
+    page = ctx.new_page()
+    page.goto(BASE + "/index.html", wait_until="load")
+    _settle(page)
+    info = page.evaluate(
+        "() => { const el = document.querySelector('.bento-image'); if (!el) return null; const r = el.getBoundingClientRect(); return { right: r.right, vw: window.innerWidth }; }"
+    )
+    ctx.close()
+    assert info is not None, ".bento-image should exist"
+    assert info["right"] <= info["vw"] + 2, f".bento-image right edge {info['right']:.0f} exceeds viewport {info['vw']}"
+
+
+def test_deck_hero_title_within_viewport_at_320(browser):
+    """The journey hero title must fit a 320px viewport without bleeding past the edge."""
+    ctx = browser.new_context(viewport={"width": 320, "height": 844})
+    page = ctx.new_page()
+    page.goto(BASE + "/journey.html", wait_until="load")
+    _settle(page)
+    info = page.evaluate(
+        "() => { const el = document.querySelector('.deck-hero-title'); if (!el) return null; const r = el.getBoundingClientRect(); return { right: r.right, vw: window.innerWidth }; }"
+    )
+    ctx.close()
+    assert info is not None, ".deck-hero-title should exist"
+    assert info["right"] <= info["vw"] + 2, f".deck-hero-title right edge {info['right']:.0f} exceeds viewport {info['vw']}"

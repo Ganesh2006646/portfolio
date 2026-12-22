@@ -1034,7 +1034,7 @@ ol {
 /* Bento Grid Layout */
 .about-bento {
   display: grid;
-  grid-template-columns: 1fr 1.6fr 0.8fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.8fr);
   grid-template-rows: auto auto;
   grid-template-areas:
     "img  bio   stats"
@@ -1045,6 +1045,14 @@ ol {
 }
 
 /* --- Cell 1: Image --- */
+.about-bento > * {
+  min-width: 0;
+}
+
+.bento-image img {
+  max-width: 100%;
+}
+
 .bento-image {
   grid-area: img;
   position: relative;
@@ -1314,7 +1322,7 @@ ol {
 /* Responsive */
 @media (max-width: 900px) {
   .about-bento {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
       "img   bio"
       "stats stats"
@@ -1333,7 +1341,7 @@ ol {
 
 @media (max-width: 600px) {
   .about-bento {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "img"
       "bio"
@@ -1345,7 +1353,8 @@ ol {
 
   .bento-image {
     min-height: 300px;
-    aspect-ratio: 4/3;
+    aspect-ratio: auto;
+    width: 100%;
   }
 
   .bento-stats {
