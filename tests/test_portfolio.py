@@ -1,7 +1,9 @@
 import pytest
 from playwright.sync_api import sync_playwright
 
-BASE = "http://127.0.0.1:8080"
+import os
+
+BASE = os.environ.get("PORTFOLIO_BASE", "http://127.0.0.1:8080")
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 
@@ -612,3 +614,189 @@ def test_jsonld_person_valid(page):
     same_as = " ".join(person.get("sameAs", []))
     assert "linkedin.com" in same_as, f"{page}: Person sameAs should include LinkedIn"
     assert "github.com" in same_as, f"{page}: Person sameAs should include GitHub"
+
+
+# ---------------- Restored Task 3: chat panel dialog semantics ----------------
+
+def open_chat(page):
+    """Open the chat panel via the dynamically-created trigger button."""
+    page.goto(BASE + "/index.html")
+    page.wait_for_selector(".rag-chat-trigger", state="attached", timeout=10000)
+    page.click(".rag-chat-trigger")
+    page.wait_for_selector(".rag-chat-panel", state="visible", timeout=5000)
+
+
+def test_chat_panel_has_dialog_role(page):
+    """Chat panel should have role='dialog' and aria-modal='true'."""
+    open_chat(page)
+    dialog = page.evaluate(
+        "() => { const d = document.querySelector('.rag-chat-panel'); if (!d) return null; return { role: d.getAttribute('role'), 'aria-modal': d.getAttribute('aria-modal') }; }"
+    )
+    assert dialog is not None, "Chat panel should exist"
+    assert dialog["role"] == "dialog", f"Panel should have role='dialog', got {dialog['role']!r}"
+    assert dialog["aria-modal"] == "true", f"Panel should have aria-modal='true', got {dialog['aria-modal']!r}"
+
+
+def test_chat_panel_has_live_region(page):
+    """Chat panel messages container should have aria-live='polite' for streamed answers."""
+    open_chat(page)
+    live = page.evaluate(
+        "() => { const d = document.querySelector('.rag-chat-messages'); if (!d) return null; return d.getAttribute('aria-live'); }"
+    )
+    assert live is not None, "Messages container should exist"
+    assert live == "polite", f"Messages container should have aria-live='polite', got {live!r}"
+
+
+def test_chat_panel_inputs_have_labels(page):
+    """Onboarding and message inputs should have accessible names."""
+    open_chat(page)
+    msg_has_name = page.evaluate(
+        "() => { const input = document.querySelector('.rag-chat-input'); if (!input) return 'no input'; return input.getAttribute('aria-label') ? 'has aria-label' : 'no accessible name'; }"
+    )
+    assert msg_has_name == "has aria-label", f"Message input should have accessible name, got {msg_has_name!r}"
+
+
+def test_chat_trigger_aria(page):
+    """Chat trigger should have aria-expanded and aria-controls."""
+    page.goto(BASE + "/index.html")
+    page.wait_for_selector(".rag-chat-trigger", state="attached", timeout=10000)
+    trigger = page.evaluate(
+        "() => { const btn = document.querySelector('.rag-chat-trigger'); if (!btn) return null; const expanded = btn.getAttribute('aria-expanded'); const controls = btn.getAttribute('aria-controls'); return { expanded: expanded !== null, controls: controls !== null }; }"
+    )
+    assert trigger is not None, "Chat trigger should exist"
+    assert trigger["expanded"] is True, "Trigger should have aria-expanded"
+    assert trigger["controls"] is True, "Trigger should have aria-controls pointing at panel"
+
+
+def test_chat_focus_restores_on_close(page):
+    """Escape should close the panel and return focus to the chat trigger."""
+    open_chat(page)
+    # Wait for the panel's delayed input focus to fire, so focus is genuinely inside the panel
+    page.wait_for_function(
+        "() => { const el = document.activeElement; return el && el.classList && el.classList.contains('rag-chat-input'); }",
+        timeout=3000,
+    )
+    in_input = page.evaluate(
+        "() => { const el = document.activeElement; return el ? (el.className || el.tagName) : 'none'; }"
+    )
+    assert "rag-chat-input" in str(in_input), f"Sanity: focus should be in the chat input before Escape, got {in_input!r}"
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(400)  # allow the closing animation to finish
+    focused = page.evaluate(
+        "() => { const el = document.activeElement; if (!el) return 'none'; return el.className || el.tagName; }"
+    )
+    assert "rag-chat-trigger" in str(focused), f"Focus should return to the chat trigger after Escape, got {focused!r}"
+
+
+# ---------------- Restored Task 1: mobile menu focus containment ----------------
+
+def test_mobile_menu_inert_trap_and_escape(browser):
+    """Opening the mobile menu inerts <main>, traps Tab in the menu, Escape restores focus."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 844})
+    page = ctx.new_page()
+    page.goto(BASE + "/index.html", wait_until="load")
+    page.wait_for_timeout(1200)
+    page.evaluate("() => document.querySelector('.hamburger').click()")
+    page.wait_for_timeout(500)
+    opened = page.evaluate(
+        """() => {
+          const menu = document.querySelector('.mobile-menu');
+          const main = document.getElementById('main');
+          const ham = document.querySelector('.hamburger');
+          return {
+            menuActive: menu.classList.contains('active'),
+            mainInert: main.hasAttribute('inert'),
+            expanded: ham.getAttribute('aria-expanded'),
+          };
+        }"""
+    )
+    assert opened["menuActive"] is True, "Menu should gain .active on open"
+    assert opened["mainInert"] is True, "<main> should be inert while the menu is open"
+    assert opened["expanded"] == "true", "Hamburger aria-expanded should be true while open"
+
+    page.evaluate("() => document.querySelector('.mobile-menu a').focus()")
+    for _ in range(8):
+        page.keyboard.press("Tab")
+        inside = page.evaluate("() => { const el = document.activeElement; return !!(el && el.closest('.mobile-menu')); }")
+        assert inside, "Tab must stay trapped inside the mobile menu"
+
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(400)
+    closed = page.evaluate(
+        """() => {
+          const menu = document.querySelector('.mobile-menu');
+          const main = document.getElementById('main');
+          const ham = document.querySelector('.hamburger');
+          return {
+            menuActive: menu.classList.contains('active'),
+            mainInert: main.hasAttribute('inert'),
+            focusOnHamburger: document.activeElement === ham,
+          };
+        }"""
+    )
+    ctx.close()
+    assert closed["menuActive"] is False, "Escape should close the menu"
+    assert closed["mainInert"] is False, "Escape should remove inert from <main>"
+    assert closed["focusOnHamburger"] is True, "Escape should restore focus to the hamburger"
+
+
+# ---------------- Restored Task 2: work modal focus trap ----------------
+
+def test_work_modal_inert_trap_and_escape(browser):
+    """Opening a case study inerts <main> (not the dialog), traps Tab, Escape refocuses trigger."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = ctx.new_page()
+    page.goto(BASE + "/work.html", wait_until="load")
+    page.wait_for_timeout(1500)
+    page.evaluate("() => document.querySelector('[data-case-study=riceagent]').click()")
+    page.wait_for_timeout(600)
+    opened = page.evaluate(
+        """() => {
+          const main = document.getElementById('main');
+          const backdrop = document.getElementById('workModalBackdrop');
+          const ae = document.activeElement;
+          return {
+            hidden: backdrop.hidden,
+            mainInert: main.hasAttribute('inert'),
+            backdropInert: !!backdrop.closest('[inert]'),
+            focusId: ae ? ae.id : 'none',
+          };
+        }"""
+    )
+    assert opened["hidden"] is False, "Modal backdrop should be visible after open"
+    assert opened["mainInert"] is True, "<main> should be inert while modal is open"
+    assert opened["backdropInert"] is False, "Dialog itself must NOT be inert (regression: backdrop inside main)"
+    assert opened["focusId"] == "workModalClose", f"Focus should land on the close button, got {opened['focusId']!r}"
+
+    # Tab trap: focus the last focusable element in the dialog, Tab should wrap to the first
+    page.evaluate(
+        """() => {
+          const backdrop = document.getElementById('workModalBackdrop');
+          const focusable = backdrop.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])');
+          focusable[focusable.length - 1].focus();
+        }"""
+    )
+    page.keyboard.press("Tab")
+    wrapped = page.evaluate(
+        "() => { const el = document.activeElement; return !!(el && el.closest('.work-modal')); }"
+    )
+    assert wrapped, "Tab from last dialog control must wrap inside the dialog"
+
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(400)
+    closed = page.evaluate(
+        """() => {
+          const backdrop = document.getElementById('workModalBackdrop');
+          const main = document.getElementById('main');
+          const ae = document.activeElement;
+          return {
+            hidden: backdrop.hidden,
+            mainInert: main.hasAttribute('inert'),
+            triggerCase: ae ? ae.dataset.caseStudy || null : null,
+          };
+        }"""
+    )
+    ctx.close()
+    assert closed["hidden"] is True, "Escape should close the modal"
+    assert closed["mainInert"] is False, "Closing should remove inert from <main>"
+    assert closed["triggerCase"] == "riceagent", f"Focus should return to the riceagent trigger, got {closed['triggerCase']!r}"

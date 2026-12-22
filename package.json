@@ -2,8 +2,15 @@
   "name": "ganesh-giridhar-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Static portfolio site (no build step). Frontend libraries are loaded from CDNs at the exact pinned versions below; HTML script tags carry matching SRI integrity hashes. This file declares those versions for auditing only — no install is required to run the site.",
+  "description": "Static portfolio site (no build step). Frontend libraries are loaded from CDNs at the exact pinned versions below; HTML script tags carry matching SRI integrity hashes. This file declares those versions for auditing only — no install is required to run the site. Dev tooling (eslint + pytest quality gate) is used via the scripts below.",
+  "scripts": {
+    "lint": "node node_modules/eslint/bin/eslint.js js/main.js js/work.js js/chatbot-widget.js js/twin-chip.js",
+    "test:e2e": "python -m pytest tests/test_portfolio.py -q",
+    "test:a11y": "python -m pytest tests/test_portfolio.py -q -k \"mobile_menu or work_modal or chat_panel or chat_trigger or chat_focus or live_region or collaboration or unreadable or network_failure or reduced_motion or twin_chip or print\"",
+    "gate": "python scripts/quality_gate.py"
+  },
   "devDependencies": {
+    "eslint": "8.57.1",
     "gsap": "3.12.5",
     "split-type": "0.3.4",
     "three": "0.128.0"

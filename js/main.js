@@ -653,16 +653,6 @@ function initContactForm() {
 
     showMessage('info', 'Submitting your message...');
 
-    const payload = new URLSearchParams({
-      name,
-      email,
-      company,
-      collaboration: collab,
-      message,
-      source: 'portfolio-contact-form',
-      submittedAt: new Date().toISOString()
-    });
-
     // Build fallback mailto link (used only if sheet submission fails)
     const destEmail = 'kankatalaganeshgiridhar@gmail.com';
     const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
