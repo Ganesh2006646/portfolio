@@ -38,7 +38,7 @@ body.work-theme .rag-chat-panel {
    ================================================ */
 .rag-chat-trigger {
   position: fixed;
-  bottom: 28px;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
   right: 28px;
   z-index: 9999;
   width: 64px;
@@ -1080,13 +1080,14 @@ body.work-theme .rag-chat-panel {
   .rag-chat-panel {
     width: calc(100vw - 20px);
     height: calc(100vh - 100px);
+    height: calc(100svh - 100px);
     bottom: 10px;
     right: 10px;
     border-radius: 16px;
   }
   
   .rag-chat-trigger {
-    bottom: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     right: 18px;
     width: 54px;
     height: 54px;

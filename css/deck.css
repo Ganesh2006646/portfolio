@@ -258,8 +258,8 @@
 
   .journey-rail {
     left: 0.75rem;
-    right: 4.5rem;
-    bottom: 0.9rem;
+    right: 6.5rem;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
     overflow-x: auto;
     flex-wrap: nowrap;
   }

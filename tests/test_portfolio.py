@@ -209,3 +209,47 @@ def test_archive_cards_fit_viewport(browser, width):
     assert info["count"] > 0, "Archive cards should exist"
     assert info["offenders"] == 0, f"{info['offenders']} archive cards extend beyond the {width}px viewport"
     assert info["sw"] <= info["vw"] + 2, f"scrollWidth {info['sw']} exceeds viewport {info['vw']} at {width}px"
+
+
+# ---------------- Task 7: floating controls do not collide on mobile ----------------
+
+@pytest.mark.parametrize("height", [844, 892])
+def test_journey_rail_and_chat_trigger_clearance(browser, height):
+    """At 390px wide, the journey rail and chat trigger must not overlap or touch."""
+    ctx = browser.new_context(viewport={"width": 390, "height": height})
+    page = ctx.new_page()
+    page.goto(BASE + "/journey.html", wait_until="load")
+    page.wait_for_timeout(2000)
+    info = page.evaluate(
+        """() => {
+          const rail = document.querySelector('.journey-rail').getBoundingClientRect();
+          const trig = document.querySelector('.rag-chat-trigger').getBoundingClientRect();
+          return {
+            vw: innerWidth, vh: innerHeight,
+            railRight: rail.right, railBottom: rail.bottom, railTop: rail.top,
+            trigLeft: trig.left, trigRight: trig.right, trigBottom: trig.bottom, trigTop: trig.top,
+            gap: trig.left - rail.right,
+          };
+        }"""
+    )
+    ctx.close()
+    assert info["gap"] >= 12, f"Rail and chat trigger need >=12px clearance at 390x{height}, got gap={info['gap']:.0f}px"
+    assert info["railBottom"] <= info["vh"] and info["trigBottom"] <= info["vh"], "Neither control may be cut off at the bottom edge"
+    assert info["trigRight"] <= info["vw"] + 2, "Chat trigger must stay within the viewport"
+
+
+def test_chat_panel_fits_mobile_viewport(browser):
+    """The opened chat panel must stay fully inside a 390x844 mobile viewport."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 844})
+    page = ctx.new_page()
+    page.goto(BASE + "/index.html", wait_until="load")
+    page.wait_for_selector(".rag-chat-trigger", state="attached", timeout=10000)
+    page.click(".rag-chat-trigger")
+    page.wait_for_selector(".rag-chat-panel", state="visible", timeout=5000)
+    page.wait_for_timeout(600)
+    info = page.evaluate(
+        "() => { const r = document.querySelector('.rag-chat-panel').getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, vw: innerWidth, vh: innerHeight }; }"
+    )
+    ctx.close()
+    assert info["left"] >= -2 and info["top"] >= -2, f"Chat panel clipped at top/left: {info}"
+    assert info["right"] <= info["vw"] + 2 and info["bottom"] <= info["vh"] + 2, f"Chat panel clipped at bottom/right: {info}"
