@@ -970,6 +970,13 @@
       setTimeout(function () { handleSend(q); }, 120);
     };
 
+    /* Public API for the persistent twin chip (Task 10) */
+    window.GaneshTwinChat = {
+      open: openChat,
+      close: closeChat,
+      isOpen: function () { return isOpen; }
+    };
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && isOpen) closeChat();
     });

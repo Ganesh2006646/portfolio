@@ -1,0 +1,74 @@
+/* =========================================
+   PERSISTENT AI-TWIN CHIP — "Ask AI Twin"
+   Fixed pill above the orb chat trigger.
+   Opens the RAG chat panel; hides while the
+   panel is open (synced in twin-chip.js).
+   ========================================= */
+
+.twin-chip {
+  position: fixed;
+  right: 28px;
+  /* Sit above the 64px orb trigger (28px bottom offset) with clearance */
+  bottom: calc(28px + 64px + 14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  border-radius: 50px;
+  border: 1px solid rgba(240, 241, 250, 0.18);
+  background: rgba(9, 9, 11, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f0f1fa;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, visibility 0.25s;
+}
+
+.twin-chip:hover {
+  border-color: var(--accent, #6c3ce1);
+  transform: translateY(-2px);
+}
+
+.twin-chip:focus-visible {
+  outline: 2px solid var(--accent, #6c3ce1);
+  outline-offset: 3px;
+}
+
+.twin-chip.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.85);
+}
+
+.twin-chip svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 480px) {
+  .twin-chip {
+    right: 18px;
+    /* Above the 54px mobile orb trigger (18px bottom offset) */
+    bottom: calc(18px + 54px + 12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twin-chip {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+
+  .twin-chip:hover {
+    transform: none;
+  }
+}

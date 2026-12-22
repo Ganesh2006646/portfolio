@@ -384,3 +384,82 @@ def test_context_all_resets(browser):
     assert info["total"] == 9, f"AI domain + context All should show 9 ai builds, got {info['total']}"
     assert set(info["categories"]) == {"ai"}, "Domain filter must survive the context reset"
     assert pressed == "true", "Context All pill should be aria-pressed after reset"
+
+
+# ---------------- Task 10: persistent AI-twin prompt chip ----------------
+
+@pytest.mark.parametrize("url", ["/index.html", "/work.html", "/journey.html", "/contact.html"])
+def test_twin_chip_present_and_labelled(browser, url):
+    """Every page shows the Ask AI Twin chip as a labelled, focusable button."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = ctx.new_page()
+    page.goto(BASE + url, wait_until="load")
+    page.wait_for_timeout(1200)
+    info = page.evaluate(
+        """() => {
+          const chip = document.getElementById('twinChip');
+          if (!chip) return null;
+          chip.focus();
+          return {
+            tag: chip.tagName,
+            label: chip.getAttribute('aria-label') || chip.textContent.trim(),
+            focused: document.activeElement === chip,
+            visible: !!(chip.offsetWidth || chip.offsetHeight),
+          };
+        }"""
+    )
+    ctx.close()
+    assert info is not None, f"Twin chip should exist on {url}"
+    assert info["tag"] == "BUTTON", f"Chip should be a button, got {info['tag']}"
+    assert info["label"] and "twin" in info["label"].lower(), f"Chip needs an accessible label mentioning the twin, got {info['label']!r}"
+    assert info["focused"], "Chip must be keyboard-focusable"
+    assert info["visible"], "Chip must be visible"
+
+
+def test_twin_chip_opens_chat_and_hides(browser):
+    """Clicking the chip opens the chat panel; the chip hides while the panel is open."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = ctx.new_page()
+    page.goto(BASE + "/index.html", wait_until="load")
+    page.wait_for_selector("#twinChip", state="visible", timeout=10000)
+    page.evaluate("() => document.getElementById('twinChip').click()")
+    page.wait_for_selector(".rag-chat-panel", state="visible", timeout=5000)
+    page.wait_for_timeout(500)
+    hidden = page.evaluate(
+        "() => { const chip = document.getElementById('twinChip'); const cs = getComputedStyle(chip); return chip.classList.contains('is-hidden') || cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0; }"
+    )
+    ctx.close()
+    assert hidden is True, "Chip should hide while the chat panel is open"
+
+
+def test_twin_chip_no_overlap_with_rail_mobile(browser):
+    """On mobile journey page, the chip must not overlap the chapter rail or the chat trigger."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 844})
+    page = ctx.new_page()
+    page.goto(BASE + "/journey.html", wait_until="load")
+    page.wait_for_timeout(2000)
+    info = page.evaluate(
+        """() => {
+          const chip = document.getElementById('twinChip').getBoundingClientRect();
+          const rail = document.querySelector('.journey-rail').getBoundingClientRect();
+          const trig = document.querySelector('.rag-chat-trigger').getBoundingClientRect();
+          const overlap = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+          return { chipRail: overlap(chip, rail), chipTrig: overlap(chip, trig) };
+        }"""
+    )
+    ctx.close()
+    assert info["chipRail"] == 0, f"Chip overlaps journey rail by {info['chipRail']:.0f}px^2"
+    assert info["chipTrig"] == 0, f"Chip overlaps chat trigger by {info['chipTrig']:.0f}px^2"
+
+
+def test_twin_chip_rests_under_reduced_motion(browser):
+    """Under reduced motion the chip must not animate."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    page = ctx.new_page()
+    page.goto(BASE + "/index.html", wait_until="load")
+    page.wait_for_timeout(1000)
+    dur = page.evaluate(
+        "() => { const chip = document.getElementById('twinChip'); if (!chip) return null; return parseFloat(getComputedStyle(chip).transitionDuration); }"
+    )
+    ctx.close()
+    assert dur is not None and dur <= 0.001, f"Chip transition should rest under reduced motion, got {dur}s"
