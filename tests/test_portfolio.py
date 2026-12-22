@@ -463,3 +463,68 @@ def test_twin_chip_rests_under_reduced_motion(browser):
     )
     ctx.close()
     assert dur is not None and dur <= 0.001, f"Chip transition should rest under reduced motion, got {dur}s"
+
+
+# ---------------- Task 11: print-friendly resume on Contact ----------------
+
+def test_print_resume_hidden_on_screen(browser):
+    """The print resume section must not appear in the screen layout."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = ctx.new_page()
+    page.goto(BASE + "/contact.html", wait_until="load")
+    page.wait_for_timeout(1000)
+    disp = page.evaluate(
+        "() => { const el = document.querySelector('.print-resume'); if (!el) return 'missing'; return getComputedStyle(el).display; }"
+    )
+    ctx.close()
+    assert disp == "none", f"Print resume should be display:none on screen, got {disp!r}"
+
+
+def test_print_media_shows_only_resume(browser):
+    """Print media: resume visible with name/email; nav, chat, chip, form, footer hidden."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = ctx.new_page()
+    page.goto(BASE + "/contact.html", wait_until="load")
+    page.wait_for_timeout(1500)
+    page.emulate_media(media="print")
+    page.wait_for_timeout(300)
+    info = page.evaluate(
+        """() => {
+          const disp = (sel) => { const el = document.querySelector(sel); return el ? getComputedStyle(el).display : 'missing'; };
+          const resume = document.querySelector('.print-resume');
+          const formEl = document.getElementById('contactForm');
+          return {
+            resume: resume ? getComputedStyle(resume).display : 'missing',
+            resumeText: resume ? resume.textContent : '',
+            header: disp('header'),
+            footer: disp('footer'),
+            chatTrigger: disp('.rag-chat-trigger'),
+            twinChip: disp('#twinChip'),
+            formVisible: formEl ? formEl.checkVisibility() : 'missing',
+          };
+        }"""
+    )
+    ctx.close()
+    assert info["resume"] not in ("none", "missing"), f"Print resume must be displayed in print media, got {info['resume']!r}"
+    assert "Ganesh" in info["resumeText"], "Resume should contain the candidate name"
+    assert "kankatalaganeshgiridhar@gmail.com" in info["resumeText"], "Resume should contain the contact email"
+    for sel in ("header", "footer", "chatTrigger", "twinChip"):
+        assert info[sel] == "none", f"{sel} must be hidden in print, got {info[sel]!r}"
+    assert info["formVisible"] is False, "Contact form must not be rendered in print"
+
+
+def test_print_pdf_is_single_page(browser):
+    """The print stylesheet must produce a one-page resume PDF."""
+    import re as _re
+
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = ctx.new_page()
+    page.goto(BASE + "/contact.html", wait_until="load")
+    page.wait_for_timeout(1500)
+    page.emulate_media(media="print")
+    page.wait_for_timeout(300)
+    pdf = page.pdf(print_background=False)
+    ctx.close()
+    counts = [int(m) for m in _re.findall(rb"/Count\s+(\d+)", pdf)]
+    pages = max(counts) if counts else 0
+    assert pages == 1, f"Print resume PDF should be exactly 1 page, got /Count values {counts}"

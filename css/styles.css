@@ -4991,3 +4991,106 @@ body.entry-ready .hero-actions {
   justify-content: center;
   padding-right: 0;
 }
+
+
+/* ---------- Print Resume (Task 11) ---------- */
+.print-resume {
+  display: none;
+}
+
+@media print {
+  /* Hide all app chrome and the interactive contact page */
+  header,
+  footer,
+  .loader,
+  #pageTransition,
+  .cursor,
+  .cursor-dot,
+  .noise-overlay,
+  .rag-chat-trigger,
+  .rag-chat-panel,
+  .twin-chip,
+  .mobile-menu,
+  .work-modal-backdrop {
+    display: none !important;
+  }
+
+  main > *:not(.print-resume) {
+    display: none !important;
+  }
+
+  /* Shield watermark (js/shield.js) would duplicate the resume header */
+  body::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    cursor: auto !important;
+  }
+
+  .print-resume {
+    display: block !important;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0;
+    color: #111111;
+    background: #ffffff;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 11.5pt;
+    line-height: 1.45;
+  }
+
+  .print-resume h1 {
+    font-family: var(--font-display), sans-serif;
+    font-size: 22pt;
+    margin: 0 0 0.15rem;
+    color: #111111;
+  }
+
+  .print-resume-role {
+    font-size: 12.5pt;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+    color: #333333;
+  }
+
+  .print-resume-contact {
+    font-size: 9.5pt;
+    margin: 0 0 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid #111111;
+    overflow-wrap: break-word;
+  }
+
+  .print-resume h2 {
+    font-size: 13pt;
+    margin: 1rem 0 0.35rem;
+    color: #111111;
+  }
+
+  .print-resume p {
+    margin: 0 0 0.5rem;
+  }
+
+  .print-resume ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  .print-resume li {
+    margin-bottom: 0.3rem;
+  }
+
+  .print-resume a {
+    color: #111111;
+    text-decoration: none;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+}
