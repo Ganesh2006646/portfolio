@@ -571,3 +571,44 @@ def test_split_type_url_is_pinned_everywhere():
     for page in ("index.html", "work.html", "journey.html", "contact.html"):
         html = _read(page)
         assert "split-type@0.3.4" in html, f"{page}: expected split-type@0.3.4 pinned URL"
+
+
+# ---------------- Task 13: canonical URLs + JSON-LD ----------------
+
+CANONICAL_EXPECTED = {
+    "index.html": "https://brandofganesh.vercel.app/",
+    "work.html": "https://brandofganesh.vercel.app/work.html",
+    "journey.html": "https://brandofganesh.vercel.app/journey.html",
+    "contact.html": "https://brandofganesh.vercel.app/contact.html",
+}
+
+
+@pytest.mark.parametrize("page", list(CANONICAL_EXPECTED))
+def test_canonical_self_referencing(page):
+    """Each page must carry a self-referencing canonical URL."""
+    html = _read(page)
+    m = _re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"', html)
+    assert m, f"{page}: canonical link missing"
+    assert m.group(1) == CANONICAL_EXPECTED[page], f"{page}: canonical {m.group(1)!r} != expected {CANONICAL_EXPECTED[page]!r}"
+
+
+@pytest.mark.parametrize("page", list(CANONICAL_EXPECTED))
+def test_jsonld_person_valid(page):
+    """Each page must include valid JSON-LD describing the Person."""
+    html = _read(page)
+    blocks = _re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, _re.S)
+    assert blocks, f"{page}: no JSON-LD block found"
+    person = None
+    for block in blocks:
+        data = _json.loads(block)  # raises if invalid JSON
+        candidates = data if isinstance(data, list) else [data]
+        for node in candidates:
+            if isinstance(node, dict) and node.get("@type") == "ProfilePage":
+                node = node.get("mainEntity", {})
+            if isinstance(node, dict) and node.get("@type") == "Person":
+                person = node
+    assert person is not None, f"{page}: JSON-LD Person node not found"
+    assert "Ganesh Giridhar" in person.get("name", ""), f"{page}: Person name should be Ganesh Giridhar, got {person.get('name')!r}"
+    same_as = " ".join(person.get("sameAs", []))
+    assert "linkedin.com" in same_as, f"{page}: Person sameAs should include LinkedIn"
+    assert "github.com" in same_as, f"{page}: Person sameAs should include GitHub"
