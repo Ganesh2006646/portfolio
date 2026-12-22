@@ -142,11 +142,12 @@
   };
 
   let activeCategory = 'all';
+  let activeContext = 'all';
   let searchQuery = '';
   let lastFocusedTrigger = null;
 
   function initWork() {
-    const filterTabs = Array.from(document.querySelectorAll('.work-filter-tab'));
+    const filterTabs = Array.from(document.querySelectorAll('.work-filter-tab[data-category]'));
     const searchInput = document.getElementById('workSearchInput');
     const statusEl = document.getElementById('workResultsStatus');
     const flagshipItems = Array.from(document.querySelectorAll('#workList .work-item'));
@@ -157,13 +158,14 @@
 
     function applyFilterAndSearch() {
       const q = searchQuery.trim().toLowerCase();
-      const hasConstraint = activeCategory !== 'all' || q.length > 0;
+      const hasConstraint = activeCategory !== 'all' || activeContext !== 'all' || q.length > 0;
 
       let flagshipVisible = 0;
       flagshipItems.forEach((item) => {
         const cat = item.dataset.category || '';
+        const ctx = item.dataset.context || '';
         const text = (item.dataset.search || item.textContent || '').toLowerCase();
-        const show = (activeCategory === 'all' || cat === activeCategory) && (!q || text.includes(q));
+        const show = (activeCategory === 'all' || cat === activeCategory) && (activeContext === 'all' || ctx === activeContext) && (!q || text.includes(q));
         item.classList.toggle('is-hidden', !show);
         if (show) {
           item.classList.add('visible');
@@ -174,8 +176,9 @@
       let archiveVisible = 0;
       archiveItems.forEach((card) => {
         const cat = card.dataset.category || '';
+        const ctx = card.dataset.context || '';
         const text = (card.dataset.search || card.textContent || '').toLowerCase();
-        const show = (activeCategory === 'all' || cat === activeCategory) && (!q || text.includes(q));
+        const show = (activeCategory === 'all' || cat === activeCategory) && (activeContext === 'all' || ctx === activeContext) && (!q || text.includes(q));
         card.style.display = show ? 'flex' : 'none';
         if (show) archiveVisible++;
       });
@@ -209,6 +212,19 @@
       tab.addEventListener('click', () => {
         activeCategory = tab.dataset.category || 'all';
         filterTabs.forEach((t) => {
+          const isMatch = t === tab;
+          t.classList.toggle('active', isMatch);
+          t.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+        applyFilterAndSearch();
+      });
+    });
+
+    const contextTabs = Array.from(document.querySelectorAll('.work-context-tab'));
+    contextTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeContext = tab.dataset.contextFilter || 'all';
+        contextTabs.forEach((t) => {
           const isMatch = t === tab;
           t.classList.toggle('active', isMatch);
           t.setAttribute('aria-pressed', isMatch ? 'true' : 'false');

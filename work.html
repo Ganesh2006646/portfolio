@@ -106,6 +106,14 @@
           <input type="search" id="workSearchInput" class="work-search-input" placeholder="Search stacks, metrics, or project names..." aria-label="Search projects">
         </div>
       </div>
+      <div class="work-context-tabs" role="toolbar" aria-label="Project context: competition, live, research, or independent builds">
+        <span class="work-context-label" aria-hidden="true">Context:</span>
+        <button type="button" class="work-filter-tab work-context-tab active" data-context-filter="all" aria-pressed="true">All contexts (26)</button>
+        <button type="button" class="work-filter-tab work-context-tab" data-context-filter="competition" aria-pressed="false">Competition (9)</button>
+        <button type="button" class="work-filter-tab work-context-tab" data-context-filter="live" aria-pressed="false">Live in Production (5)</button>
+        <button type="button" class="work-filter-tab work-context-tab" data-context-filter="research" aria-pressed="false">Research &amp; Coursework (4)</button>
+        <button type="button" class="work-filter-tab work-context-tab" data-context-filter="independent" aria-pressed="false">Independent Builds (8)</button>
+      </div>
       <div id="workResultsStatus" class="work-results-status" role="status" aria-live="polite">
         Showing 26 verified builds (14 flagship spotlight · 12 extended archive).
       </div>
@@ -115,7 +123,7 @@
     <div class="work-list" id="workList">
 
       <!-- 01: RiceAgent Pro -->
-      <article class="work-item" id="riceagent" data-category="fullstack" data-search="riceagent pro v8.0.0 flutter drift sqlite riverpod offline first 150 wholesalers 120 quintal gstin excel">
+      <article class="work-item" id="riceagent" data-category="fullstack" data-context="independent" data-search="riceagent pro v8.0.0 flutter drift sqlite riverpod offline first 150 wholesalers 120 quintal gstin excel">
         <div class="work-item-info">
           <span class="project-rank-badge rank-gold">#01 · Personal Flagship</span>
           <h3>RiceAgent Pro — Offline Logistics App</h3>
@@ -138,7 +146,7 @@
       </article>
 
       <!-- 02: PralayNetra · HydroShield -->
-      <article class="work-item" id="pralaynetra" data-category="ai" data-search="pralaynetra hydroshield sih 2026 ntro react 19 leaflet chart.js zustand sph delft3d gee flood gis">
+      <article class="work-item" id="pralaynetra" data-category="ai" data-context="competition" data-search="pralaynetra hydroshield sih 2026 ntro react 19 leaflet chart.js zustand sph delft3d gee flood gis">
         <div class="work-item-info">
           <span class="project-rank-badge rank-bronze">SIH 2026 · NTRO PS# SIH26161</span>
           <h3>PralayNetra · HydroShield</h3>
@@ -161,7 +169,7 @@
       </article>
 
       <!-- 03: Sutradhara -->
-      <article class="work-item" id="sutradhara" data-category="ai" data-search="sutradhara microsoft agents league 2026 azure ai search rag 5 agents 8 tools 11 rest 100% eval pii guardrails">
+      <article class="work-item" id="sutradhara" data-category="ai" data-context="competition" data-search="sutradhara microsoft agents league 2026 azure ai search rag 5 agents 8 tools 11 rest 100% eval pii guardrails">
         <div class="work-item-info">
           <span class="project-rank-badge rank-honorable">Microsoft Agents League 2026</span>
           <h3>Sutradhara — Multi-Agent Orchestrator</h3>
@@ -184,7 +192,7 @@
       </article>
 
       <!-- 04: Personal RAG AI Digital Twin -->
-      <article class="work-item" id="rag-twin" data-category="ai" data-search="personal rag chatbot ai digital twin gemini 2.5 flash 399 chunks 58861 tokens 109 entity 110 knowledge graph sse vercel">
+      <article class="work-item" id="rag-twin" data-category="ai" data-context="live" data-search="personal rag chatbot ai digital twin gemini 2.5 flash 399 chunks 58861 tokens 109 entity 110 knowledge graph sse vercel">
         <div class="work-item-info">
           <span class="project-rank-badge rank-featured">Live on This Portfolio · $0/mo Vercel Edge</span>
           <h3>Serverless RAG Digital Twin &amp; Knowledge Graph</h3>
@@ -207,7 +215,7 @@
       </article>
 
       <!-- 05: PRAMANA (Private Venture Blueprint) -->
-      <article class="work-item" id="pramana" data-category="ai" data-search="pramana projectx verifiable proof of work tree-sitter ast winnowing pgvector gemini viva nextjs fastapi postgresql redis bullmq">
+      <article class="work-item" id="pramana" data-category="ai" data-context="independent" data-search="pramana projectx verifiable proof of work tree-sitter ast winnowing pgvector gemini viva nextjs fastapi postgresql redis bullmq">
         <div class="work-item-info">
           <span class="project-rank-badge rank-private">Private Repo · System Blueprint v2.0</span>
           <h3>PRAMANA (प्रमाण) — Proof-of-Work Platform</h3>
@@ -229,7 +237,7 @@
       </article>
 
       <!-- 06: VibeCast -->
-      <article class="work-item" id="vibecast" data-category="ai" data-search="vibecast kaggle google adk fastmcp fastapi video pipeline hitl 39 tests mouli">
+      <article class="work-item" id="vibecast" data-category="ai" data-context="competition" data-search="vibecast kaggle google adk fastmcp fastapi video pipeline hitl 39 tests mouli">
         <div class="work-item-info">
           <span class="project-rank-badge rank-featured">Google × Kaggle AI Agents Capstone</span>
           <h3>VibeCast — Guardrailed Video Pipeline</h3>
@@ -252,7 +260,7 @@
       </article>
 
       <!-- 07: Wi-Fi Fingerprint Indoor Localization Using ML -->
-      <article class="work-item" id="wifi-localization" data-category="research" data-search="wifi fingerprint indoor localization ml ujindoorloc knn svm r2 0.9966 f1 0.9937 19937 gridsearchcv">
+      <article class="work-item" id="wifi-localization" data-category="research" data-context="research" data-search="wifi fingerprint indoor localization ml ujindoorloc knn svm r2 0.9966 f1 0.9937 19937 gridsearchcv">
         <div class="work-item-info">
           <span class="project-rank-badge rank-featured">Applied ML · R² = 0.9966 &amp; F1 = 0.9937</span>
           <h3>Wi-Fi Fingerprint Indoor Localization Using ML</h3>
@@ -275,7 +283,7 @@
       </article>
 
       <!-- 08: ExecuCode -->
-      <article class="work-item" id="execucode" data-category="ai" data-search="execucode meta pytorch openenv hackathon fastapi docker ast complexity gemini rl">
+      <article class="work-item" id="execucode" data-category="ai" data-context="competition" data-search="execucode meta pytorch openenv hackathon fastapi docker ast complexity gemini rl">
         <div class="work-item-info">
           <span class="project-rank-badge rank-honorable">Meta PyTorch OpenEnv Hackathon</span>
           <h3>ExecuCode — RL Code Sandbox</h3>
@@ -297,7 +305,7 @@
       </article>
 
       <!-- 09: Flip Wars -->
-      <article class="work-item" id="flip-wars" data-category="systems" data-search="flip wars java javafx minimax alpha beta pruning zobrist hashing web live game">
+      <article class="work-item" id="flip-wars" data-category="systems" data-context="independent" data-search="flip wars java javafx minimax alpha beta pruning zobrist hashing web live game">
         <div class="work-item-info">
           <span class="project-rank-badge rank-silver">#02 · Personal Flagship</span>
           <h3>Flip Wars — Adversarial Search AI</h3>
@@ -320,7 +328,7 @@
       </article>
 
       <!-- 10: SatyaRaksha -->
-      <article class="work-item" id="satyaraksha" data-category="fullstack" data-search="satyaraksha codorra cryptography aes-256-gcm shamir secret sharing ecdsa p-256 react node sqlite">
+      <article class="work-item" id="satyaraksha" data-category="fullstack" data-context="competition" data-search="satyaraksha codorra cryptography aes-256-gcm shamir secret sharing ecdsa p-256 react node sqlite">
         <div class="work-item-info">
           <span class="project-rank-badge rank-honorable">Codorra Global Hackathon 2026</span>
           <h3>SatyaRaksha — सत्यरक्षा</h3>
@@ -342,7 +350,7 @@
       </article>
 
       <!-- 11: Multi-Role Job Portal -->
-      <article class="work-item" id="job-portal" data-category="fullstack" data-search="multi role job portal django mvt sql mysql 5 table otp csrf ajax candidate company admin">
+      <article class="work-item" id="job-portal" data-category="fullstack" data-context="live" data-search="multi role job portal django mvt sql mysql 5 table otp csrf ajax candidate company admin">
         <div class="work-item-info">
           <span class="project-rank-badge rank-silver">Production Django Backend</span>
           <h3>Multi-Role Job Portal</h3>
@@ -364,7 +372,7 @@
       </article>
 
       <!-- 12: CoRide (Private Venture Blueprint) -->
-      <article class="work-item" id="coride" data-category="fullstack" data-search="coride project-alpha amrita campus train buddy cab pooling nextjs pwa django drf channels postgresql redis pnr webcrypto">
+      <article class="work-item" id="coride" data-category="fullstack" data-context="independent" data-search="coride project-alpha amrita campus train buddy cab pooling nextjs pwa django drf channels postgresql redis pnr webcrypto">
         <div class="work-item-info">
           <span class="project-rank-badge rank-private">Private Repo · Campus Venture Blueprint</span>
           <h3>CoRide — Train Buddy &amp; Campus Cab Pooling</h3>
@@ -386,7 +394,7 @@
       </article>
 
       <!-- 13: STM32 Radar Target Detection & Threat Alert -->
-      <article class="work-item" id="stm32-radar" data-category="systems" data-search="stm32 radar target detection threat alert embedded bare metal cmsis stm32f401 hc-sr04 sg90 uart android apk">
+      <article class="work-item" id="stm32-radar" data-category="systems" data-context="research" data-search="stm32 radar target detection threat alert embedded bare metal cmsis stm32f401 hc-sr04 sg90 uart android apk">
         <div class="work-item-info">
           <span class="project-rank-badge rank-gold">23CSE304 · Bare-Metal Firmware</span>
           <h3>STM32 Radar Target Detection &amp; Threat Alert</h3>
@@ -409,7 +417,7 @@
       </article>
 
       <!-- 14: Global Marine Microplastics BI -->
-      <article class="work-item" id="microplastics" data-category="research" data-search="marine microplastic pollution analytics power bi dax noaa ncei 29076 star schema 15 dax measures webgl 30/30 cse355">
+      <article class="work-item" id="microplastics" data-category="research" data-context="research" data-search="marine microplastic pollution analytics power bi dax noaa ncei 29076 star schema 15 dax measures webgl 30/30 cse355">
         <div class="work-item-info">
           <span class="project-rank-badge rank-featured">CSE355 · 30/30 Evaluation Score</span>
           <h3>Global Marine Microplastics Power BI &amp; WebGL</h3>
@@ -445,7 +453,7 @@
       <div class="work-archive-grid" id="workArchiveGrid">
 
         <!-- #15 Spectra-Shield -->
-        <article class="archive-card" id="spectra-shield" data-category="ai" data-search="spectra-shield iit madras shaastra synaptix pathway litellm gemini streaming anomaly">
+        <article class="archive-card" id="spectra-shield" data-category="ai" data-context="competition" data-search="spectra-shield iit madras shaastra synaptix pathway litellm gemini streaming anomaly">
           <div class="archive-card-media">
             <img src="assets/images/project-spectra-shield.webp" alt="Spectra-Shield real-time streaming AI interface" loading="lazy">
           </div>
@@ -460,7 +468,7 @@
         </article>
 
         <!-- #16 Dispute De-Escalator -->
-        <article class="archive-card" id="dispute-deescalator" data-category="ai" data-search="dispute de-escalator google gemini 3 hackathon legal mediation sentiment">
+        <article class="archive-card" id="dispute-deescalator" data-category="ai" data-context="competition" data-search="dispute de-escalator google gemini 3 hackathon legal mediation sentiment">
           <div class="archive-card-media">
             <img src="assets/images/project-dispute-deescalator.webp" alt="Dispute De-Escalator legal mediation visual" loading="lazy">
           </div>
@@ -475,7 +483,7 @@
         </article>
 
         <!-- #17 CrowdIQ -->
-        <article class="archive-card" id="crowdiq" data-category="ai" data-search="crowdiq prompt wars hackathon react firebase gemini">
+        <article class="archive-card" id="crowdiq" data-category="ai" data-context="competition" data-search="crowdiq prompt wars hackathon react firebase gemini">
           <div class="archive-card-media">
             <img src="assets/images/project-crowdiq.svg" alt="CrowdIQ idea priority synthesis matrix UI" loading="lazy">
           </div>
@@ -490,7 +498,7 @@
         </article>
 
         <!-- #18 ImpactFlow -->
-        <article class="archive-card" id="impactflow" data-category="fullstack" data-search="impactflow mern academic project management live contribution merge sort similarity render">
+        <article class="archive-card" id="impactflow" data-category="fullstack" data-context="live" data-search="impactflow mern academic project management live contribution merge sort similarity render">
           <div class="archive-card-media">
             <img src="assets/images/project-impactflow.svg" alt="ImpactFlow MERN contribution leaderboard preview" loading="lazy">
           </div>
@@ -506,7 +514,7 @@
         </article>
 
         <!-- #19 CodSoft ProjectHub & ShopEase -->
-        <article class="archive-card" id="codsoft" data-category="fullstack" data-search="codsoft projecthub shopease mern jwt kanban ecommerce jest postman render codesoft_task2">
+        <article class="archive-card" id="codsoft" data-category="fullstack" data-context="live" data-search="codsoft projecthub shopease mern jwt kanban ecommerce jest postman render codesoft_task2">
           <div class="archive-card-media">
             <img src="assets/images/project-codsoft.png" alt="ProjectHub and ShopEase MERN applications preview" loading="lazy">
           </div>
@@ -524,7 +532,7 @@
         </article>
 
         <!-- #20 Mess & Food Management -->
-        <article class="archive-card" id="mess-mgmt" data-category="fullstack" data-search="mess food management system node express 5 postgresql get_attendance_report stored procedure bootstrap">
+        <article class="archive-card" id="mess-mgmt" data-category="fullstack" data-context="independent" data-search="mess food management system node express 5 postgresql get_attendance_report stored procedure bootstrap">
           <div class="archive-card-media">
             <img src="assets/images/project-mess-mgmt.webp" alt="Mess and Food Management PostgreSQL system interface" loading="lazy">
           </div>
@@ -539,7 +547,7 @@
         </article>
 
         <!-- #21 FinCal Life-Proof Retirement Calculator -->
-        <article class="archive-card" id="fincal" data-category="fullstack" data-search="fincal hdfc retirement calculator inflation annuity web">
+        <article class="archive-card" id="fincal" data-category="fullstack" data-context="competition" data-search="fincal hdfc retirement calculator inflation annuity web">
           <div class="archive-card-media">
             <img src="assets/images/project-retirement-calc.webp" alt="HDFC FinCal Life-Proof Retirement Calculator UI" loading="lazy">
           </div>
@@ -554,7 +562,7 @@
         </article>
 
         <!-- #22 Tour Management Portal -->
-        <article class="archive-card" id="tour-portal" data-category="fullstack" data-search="tour management portal uid html css javascript travel website live">
+        <article class="archive-card" id="tour-portal" data-category="fullstack" data-context="live" data-search="tour management portal uid html css javascript travel website live">
           <div class="archive-card-media">
             <img src="assets/images/project-travel-planner.png" alt="Tour Management Portal web interface" loading="lazy">
           </div>
@@ -570,7 +578,7 @@
         </article>
 
         <!-- #23 CycleScope -->
-        <article class="archive-card" id="cyclescope" data-category="research" data-search="cyclescope credit risk fods 23cse351 17379 bikeshare 30000 python power bi dashboard">
+        <article class="archive-card" id="cyclescope" data-category="research" data-context="research" data-search="cyclescope credit risk fods 23cse351 17379 bikeshare 30000 python power bi dashboard">
           <div class="archive-card-media">
             <img src="assets/images/project-cyclescope.svg" alt="CycleScope demand forecasting and credit risk analytics UI" loading="lazy">
           </div>
@@ -586,7 +594,7 @@
         </article>
 
         <!-- #24 AutoFeed v2.0 -->
-        <article class="archive-card" id="autofeed" data-category="systems" data-search="autofeed 5 github stars amrita feedback automation chrome mv3 extension outlook otp">
+        <article class="archive-card" id="autofeed" data-category="systems" data-context="independent" data-search="autofeed 5 github stars amrita feedback automation chrome mv3 extension outlook otp">
           <div class="archive-card-media">
             <img src="assets/images/project-automation-suite.svg" alt="AutoFeed Chrome MV3 extension with Outlook OTP extraction" loading="lazy">
           </div>
@@ -601,7 +609,7 @@
         </article>
 
         <!-- #25 Swayam-Auto v6.2 -->
-        <article class="archive-card" id="swayam-auto" data-category="systems" data-search="swayam auto h5p parser python chrome mv3 automation">
+        <article class="archive-card" id="swayam-auto" data-category="systems" data-context="independent" data-search="swayam auto h5p parser python chrome mv3 automation">
           <div class="archive-card-media">
             <img src="assets/images/project-automation-suite.svg" alt="Swayam-Auto Chrome MV3 and Python H5P workflow preview" loading="lazy">
           </div>
@@ -616,7 +624,7 @@
         </article>
 
         <!-- #26 TAG-FastSubmit & Workflow Automations -->
-        <article class="archive-card" id="tag-fastsubmit" data-category="systems" data-search="tag-fastsubmit chrome mv3 microsoft forms n8n make gst whatsapp lingolearn product sorting">
+        <article class="archive-card" id="tag-fastsubmit" data-category="systems" data-context="independent" data-search="tag-fastsubmit chrome mv3 microsoft forms n8n make gst whatsapp lingolearn product sorting">
           <div class="archive-card-media">
             <img src="assets/images/project-automation-suite.svg" alt="TAG-FastSubmit, n8n, and Make automation workflows" loading="lazy">
           </div>

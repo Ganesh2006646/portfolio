@@ -2986,6 +2986,23 @@ a.recognition-badge:hover {
   color: #ffffff;
 }
 
+.work-context-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.work-context-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #5B21B6;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 0.25rem;
+}
+
 .work-search-wrap {
   position: relative;
   min-width: 240px;

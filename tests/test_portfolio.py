@@ -314,3 +314,73 @@ def test_reduced_motion_css_rests(browser):
     ctx.close()
     assert info["btnTransition"] is not None and info["btnTransition"] <= 0.001, f"Nav link transition should rest under reduced motion, got {info['btnTransition']}s"
     assert info["marqueeAnim"] == "none", f"Marquee animation should be none under reduced motion, got {info['marqueeAnim']!r}"
+
+
+# ---------------- Task 9: role/outcome (context) filters on Work ----------------
+
+def _visible_contexts(page):
+    return page.evaluate(
+        """() => {
+          const flagship = Array.from(document.querySelectorAll('#workList .work-item'))
+            .filter(el => !el.classList.contains('is-hidden'));
+          const archive = Array.from(document.querySelectorAll('#workArchiveGrid .archive-card'))
+            .filter(el => el.style.display !== 'none');
+          const all = flagship.concat(archive);
+          return {
+            total: all.length,
+            contexts: all.map(el => el.dataset.context),
+            categories: all.map(el => el.dataset.category),
+          };
+        }"""
+    )
+
+
+def _open_work(page, url="/work.html"):
+    page.goto(BASE + url, wait_until="load")
+    page.wait_for_timeout(1500)
+
+
+def test_context_filter_shows_only_matching(browser):
+    """Clicking a context pill (e.g. Competition) shows only projects with that data-context."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = ctx.new_page()
+    _open_work(page)
+    page.click("button[data-context-filter='competition']")
+    page.wait_for_timeout(400)
+    info = _visible_contexts(page)
+    ctx.close()
+    assert info["total"] == 9, f"Competition filter should show 9 builds, got {info['total']}"
+    assert set(info["contexts"]) == {"competition"}, f"All visible builds must be competition context, got {set(info['contexts'])}"
+
+
+def test_context_and_domain_filters_intersect(browser):
+    """Domain + context filters intersect: AI domain within Competition context."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = ctx.new_page()
+    _open_work(page)
+    page.click("button[data-category='ai']")
+    page.click("button[data-context-filter='competition']")
+    page.wait_for_timeout(400)
+    info = _visible_contexts(page)
+    ctx.close()
+    assert info["total"] > 0, "AI + Competition intersection should be non-empty"
+    assert set(info["categories"]) == {"ai"}, f"All visible must be ai domain, got {set(info['categories'])}"
+    assert set(info["contexts"]) == {"competition"}, f"All visible must be competition context, got {set(info['contexts'])}"
+
+
+def test_context_all_resets(browser):
+    """The context 'All' pill resets the context axis while keeping the domain filter."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = ctx.new_page()
+    _open_work(page)
+    page.click("button[data-category='ai']")
+    page.click("button[data-context-filter='competition']")
+    page.wait_for_timeout(300)
+    page.click("button[data-context-filter='all']")
+    page.wait_for_timeout(400)
+    info = _visible_contexts(page)
+    pressed = page.evaluate("() => { const b = Array.from(document.querySelectorAll('button[data-context-filter]')).find(x => x.dataset.contextFilter === 'all'); return b ? b.getAttribute('aria-pressed') : null; }")
+    ctx.close()
+    assert info["total"] == 9, f"AI domain + context All should show 9 ai builds, got {info['total']}"
+    assert set(info["categories"]) == {"ai"}, "Domain filter must survive the context reset"
+    assert pressed == "true", "Context All pill should be aria-pressed after reset"
