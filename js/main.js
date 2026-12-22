@@ -565,6 +565,29 @@ function initContactForm() {
     msgEl.textContent = '';
   }
 
+  // Clear invalid marking as soon as the user fixes a field
+  form.addEventListener('change', (e) => {
+    const target = e.target;
+    if (target.name === 'collaboration' && target.checked) {
+      const fs = form.querySelector('fieldset.collab-fieldset');
+      if (fs) {
+        fs.removeAttribute('aria-invalid');
+        fs.removeAttribute('aria-describedby');
+      }
+      const err = document.getElementById('collab-error');
+      if (err) err.hidden = true;
+    }
+    if (target.checkValidity && target.checkValidity()) {
+      target.removeAttribute('aria-invalid');
+    }
+  });
+  form.addEventListener('input', (e) => {
+    const target = e.target;
+    if (target.checkValidity && target.checkValidity()) {
+      target.removeAttribute('aria-invalid');
+    }
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     resetMessage();
@@ -573,10 +596,44 @@ function initContactForm() {
     const honeypot = form.querySelector('input[name="_gotcha"]');
     if (honeypot && honeypot.value) return;
 
-    // Validate collaboration radio
+    // Validate required fields (custom validation so failures can be
+    // announced via the live region and focus moved to the first invalid field)
+    const collabFieldset = form.querySelector('fieldset.collab-fieldset');
+    const collabErrorEl = document.getElementById('collab-error');
+    const requiredText = [
+      form.querySelector('[name="name"]'),
+      form.querySelector('[name="email"]'),
+      form.querySelector('[name="message"]')
+    ].filter(Boolean);
+    const invalidText = requiredText.filter((f) => !f.checkValidity());
     const collabSelected = form.querySelector('input[name="collaboration"]:checked');
-    if (!collabSelected) {
-      showMessage('error', 'Please select a type of collaboration.');
+
+    if (invalidText.length || !collabSelected) {
+      invalidText.forEach((f) => f.setAttribute('aria-invalid', 'true'));
+      let firstInvalid = invalidText[0] || null;
+
+      if (!collabSelected && collabFieldset) {
+        collabFieldset.setAttribute('aria-invalid', 'true');
+        if (collabErrorEl) {
+          collabErrorEl.hidden = false;
+          collabFieldset.setAttribute('aria-describedby', collabErrorEl.id);
+        }
+        if (!firstInvalid) {
+          firstInvalid = form.querySelector('input[name="collaboration"]');
+        }
+      }
+
+      const labels = { name: 'your name', email: 'a valid email address', message: 'your message' };
+      const problems = invalidText.map((f) => labels[f.name] || f.name);
+      if (!collabSelected) problems.push('a type of collaboration');
+      showMessage(
+        'error',
+        `Please complete the highlighted field${problems.length === 1 ? '' : 's'}: ${problems.join(', ')}.`
+      );
+
+      if (firstInvalid) {
+        try { firstInvalid.focus(); } catch (_) {}
+      }
       return;
     }
 
@@ -615,40 +672,47 @@ function initContactForm() {
     );
     const mailtoHref = `mailto:${destEmail}?subject=${subject}&body=${body}`;
 
-    let sheetSaved = false;
+    let sheetResult = { verified: false, readable: false };
     try {
       // Google Apps Script doesn't return CORS headers on POST redirects,
       // so we use a hidden iframe + dynamic form to perform a real form POST.
-      // This bypasses CORS entirely and works reliably.
-      sheetSaved = await new Promise((resolve) => {
+      // The iframe load event alone is NOT proof of delivery: we only count
+      // the submission as verified when the response body is readable and
+      // positively confirms success (cross-origin responses are unreadable
+      // and therefore treated as unverified, never as success).
+      sheetResult = await new Promise((resolve) => {
         const iframeName = 'gsheet_iframe_' + Date.now();
         const iframe = document.createElement('iframe');
         iframe.name = iframeName;
         iframe.style.display = 'none';
         document.body.appendChild(iframe);
 
-        // Timeout: resolve false if no response within 10s
+        // Timeout: unverified if no response within 10s
         const timeout = setTimeout(() => {
           cleanup();
-          resolve(false);
+          resolve({ verified: false, readable: false });
         }, 10000);
 
-        // When the iframe loads (Apps Script responded), count it as success
+        // When the iframe loads, inspect the response if it is readable.
+        // Success requires a readable body that confirms success and does
+        // not report an error. Anything else is unverified — never success.
         iframe.addEventListener('load', () => {
           clearTimeout(timeout);
           // Small delay to let the iframe populate
           setTimeout(() => {
-            let success = true;
+            let verified = false;
+            let readable = false;
             try {
-              // Try to read the response (may fail due to cross-origin)
               const doc = iframe.contentDocument || iframe.contentWindow.document;
-              const body = doc.body ? doc.body.textContent : '';
-              if (body.includes('"error"')) success = false;
+              const bodyText = doc && doc.body ? doc.body.textContent : '';
+              readable = true;
+              const lower = bodyText.toLowerCase();
+              if (!lower.includes('error') && lower.includes('success')) verified = true;
             } catch (_) {
-              // Cross-origin — can't read, but the submission likely worked
+              // Cross-origin — response cannot be verified
             }
             cleanup();
-            resolve(success);
+            resolve({ verified, readable });
           }, 500);
         });
 
@@ -685,7 +749,7 @@ function initContactForm() {
     btn.classList.remove('loading');
     btn.disabled = false;
 
-    if (sheetSaved) {
+    if (sheetResult && sheetResult.verified) {
       btn.innerHTML = '<span>Submitted</span>';
       btn.style.background = 'var(--success)';
       showMessage('success', 'Thanks — your message was submitted successfully. I will get back to you soon.');
@@ -693,11 +757,10 @@ function initContactForm() {
     } else {
       btn.innerHTML = '<span>Try Email Instead</span>';
       btn.style.background = '';
-      showMessage(
-        'warning',
-        `Could not confirm Google Sheets submission right now. <a href="${mailtoHref}">Send via email instead</a>.`,
-        true
-      );
+      const warningText = sheetResult && sheetResult.readable
+        ? `Could not confirm Google Sheets submission right now. <a href="${mailtoHref}">Send via email instead</a>.`
+        : `Delivery could not be confirmed — the message may not have arrived. <a href="${mailtoHref}">Send via email instead</a> to guarantee it arrives.`;
+      showMessage('warning', warningText, true);
     }
 
     setTimeout(() => {

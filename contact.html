@@ -114,7 +114,7 @@
           </svg>
         </button>
       </div>
-      <form id="contactForm" class="contact-form">
+      <form id="contactForm" class="contact-form" novalidate>
         <!-- Anti-spam honeypot (still useful to keep) -->
         <div class="hp-field" aria-hidden="true">
           <label>Don't fill this out: <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
@@ -167,6 +167,7 @@
                 <label for="collab-opensource">Open Source</label>
               </div>
             </div>
+            <p class="field-error" id="collab-error" hidden>Please select a type of collaboration.</p>
           </fieldset>
         </div>
 
@@ -183,7 +184,7 @@
               <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
-          <div class="form-message" id="formMessage"></div>
+          <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
         </div>
       </form>
     </div>

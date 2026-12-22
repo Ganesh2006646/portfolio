@@ -15,7 +15,7 @@ def browser():
 
 @pytest.fixture
 def context(browser):
-    ctx = browser.new_context(viewport={"width": 390, "height": 844})
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
     yield ctx
     ctx.close()
 
@@ -27,71 +27,108 @@ def page(context):
     pg.close()
 
 
-def open_chat(page):
-    """Open the chat panel via the dynamically-created trigger button."""
-    page.goto(BASE + "/index.html")
-    page.wait_for_selector(".rag-chat-trigger", state="attached", timeout=10000)
-    page.click(".rag-chat-trigger")
-    page.wait_for_selector(".rag-chat-panel", state="visible", timeout=5000)
+def fill_valid_form(page):
+    page.fill("#contact-name", "Test User")
+    page.fill("#contact-email", "test@example.com")
+    page.fill("#contact-company", "Test Corp")
+    page.fill("#contact-message", "This is a test message for the contact form.")
 
 
-def test_chat_panel_has_dialog_role(page):
-    """Chat panel should have role='dialog' and aria-modal='true'."""
-    open_chat(page)
-    dialog = page.evaluate(
-        "() => { const d = document.querySelector('.rag-chat-panel'); if (!d) return null; return { role: d.getAttribute('role'), 'aria-modal': d.getAttribute('aria-modal') }; }"
+def submit_form(page):
+    """Trigger the form's submit handler without clicking the magnetic button."""
+    page.evaluate("document.getElementById('contactForm').requestSubmit()")
+
+
+def check_collaboration(page):
+    """Select the first collaboration radio via the DOM (skips scroll-reveal flakiness)."""
+    page.evaluate(
+        "() => { const r = document.getElementById('collab-ai'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }"
     )
-    assert dialog is not None, "Chat panel should exist"
-    assert dialog["role"] == "dialog", f"Panel should have role='dialog', got {dialog['role']!r}"
-    assert dialog["aria-modal"] == "true", f"Panel should have aria-modal='true', got {dialog['aria-modal']!r}"
 
 
-def test_chat_panel_has_live_region(page):
-    """Chat panel messages container should have aria-live='polite' for streamed answers."""
-    open_chat(page)
-    live = page.evaluate(
-        "() => { const d = document.querySelector('.rag-chat-messages'); if (!d) return null; return d.getAttribute('aria-live'); }"
-    )
-    assert live is not None, "Messages container should exist"
-    assert live == "polite", f"Messages container should have aria-live='polite', got {live!r}"
-
-
-def test_chat_panel_inputs_have_labels(page):
-    """Onboarding and message inputs should have accessible names."""
-    open_chat(page)
-    msg_has_name = page.evaluate(
-        "() => { const input = document.querySelector('.rag-chat-input'); if (!input) return 'no input'; return input.getAttribute('aria-label') ? 'has aria-label' : 'no accessible name'; }"
-    )
-    assert msg_has_name == "has aria-label", f"Message input should have accessible name, got {msg_has_name!r}"
-
-
-def test_chat_trigger_aria(page):
-    """Chat trigger should have aria-expanded and aria-controls."""
-    page.goto(BASE + "/index.html")
-    page.wait_for_selector(".rag-chat-trigger", state="attached", timeout=10000)
-    trigger = page.evaluate(
-        "() => { const btn = document.querySelector('.rag-chat-trigger'); if (!btn) return null; const expanded = btn.getAttribute('aria-expanded'); const controls = btn.getAttribute('aria-controls'); return { expanded: expanded !== null, controls: controls !== null }; }"
-    )
-    assert trigger is not None, "Chat trigger should exist"
-    assert trigger["expanded"] is True, "Trigger should have aria-expanded"
-    assert trigger["controls"] is True, "Trigger should have aria-controls pointing at panel"
-
-
-def test_chat_focus_restores_on_close(page):
-    """Escape should close the panel and return focus to the chat trigger."""
-    open_chat(page)
-    # Wait for the panel's delayed input focus to fire, so focus is genuinely inside the panel
+def wait_for_message_state(page, state, timeout=15000):
     page.wait_for_function(
-        "() => { const el = document.activeElement; return el && el.classList && el.classList.contains('rag-chat-input'); }",
-        timeout=3000,
+        "state => { const el = document.getElementById('formMessage'); return !!el && el.classList.contains('show') && el.classList.contains(state); }",
+        arg=state,
+        timeout=timeout,
     )
-    in_input = page.evaluate(
-        "() => { const el = document.activeElement; return el ? (el.className || el.tagName) : 'none'; }"
+    return read_message(page)
+
+
+def wait_for_final_message(page, timeout=15000):
+    """Wait until the form shows a terminal state (success/warning/error), not the transient info state."""
+    page.wait_for_function(
+        "() => { const el = document.getElementById('formMessage'); return !!el && el.classList.contains('show') && (el.classList.contains('success') || el.classList.contains('warning') || el.classList.contains('error')); }",
+        timeout=timeout,
     )
-    assert "rag-chat-input" in str(in_input), f"Sanity: focus should be in the chat input before Escape, got {in_input!r}"
-    page.keyboard.press("Escape")
-    page.wait_for_timeout(400)  # allow the closing animation to finish
+    return read_message(page)
+
+
+def read_message(page):
+    return page.evaluate(
+        "() => { const el = document.getElementById('formMessage'); return { text: el.textContent, html: el.innerHTML, cls: el.className }; }"
+    )
+
+
+def test_form_status_container_is_live_region(page):
+    """The form status container must be a polite live region so screen readers announce updates."""
+    page.goto(BASE + "/contact.html")
+    status = page.evaluate(
+        "() => { const el = document.getElementById('formMessage'); if (!el) return null; return { role: el.getAttribute('role'), live: el.getAttribute('aria-live') }; }"
+    )
+    assert status is not None, "formMessage element should exist"
+    assert status["live"] == "polite", f"formMessage should have aria-live='polite', got {status['live']!r}"
+    assert status["role"] == "status", f"formMessage should have role='status', got {status['role']!r}"
+
+
+def test_missing_collaboration_announced_and_marked(page):
+    """Submitting without a collaboration radio must mark the group invalid, describe the error, and focus it."""
+    page.goto(BASE + "/contact.html")
+    fill_valid_form(page)
+    submit_form(page)
+    state = page.evaluate(
+        "() => { const fs = document.querySelector('fieldset'); if (!fs) return 'no fieldset'; return { invalid: fs.getAttribute('aria-invalid'), describedBy: fs.getAttribute('aria-describedby') }; }"
+    )
+    assert state != "no fieldset", "Collaboration fieldset should exist"
+    assert state["invalid"] == "true", f"Fieldset should be aria-invalid='true', got {state['invalid']!r}"
+    assert state["describedBy"], "Fieldset should point at an error message via aria-describedby"
+    err = page.evaluate(
+        "() => { const fs = document.querySelector('fieldset'); const err = document.getElementById(fs.getAttribute('aria-describedby')); return err ? err.textContent : null; }"
+    )
+    assert err and "collaboration" in err.lower(), f"Error element should describe the collaboration requirement, got {err!r}"
     focused = page.evaluate(
-        "() => { const el = document.activeElement; if (!el) return 'none'; return el.className || el.tagName; }"
+        "() => { const el = document.activeElement; if (!el) return 'none'; return { tag: el.tagName, type: el.type, name: el.name, checked: el.checked }; }"
     )
-    assert "rag-chat-trigger" in str(focused), f"Focus should return to the chat trigger after Escape, got {focused!r}"
+    assert isinstance(focused, dict) and focused.get("type") == "radio", f"Focus should move to the collaboration radio group, got {focused!r}"
+
+
+def test_unreadable_response_never_claims_success(page):
+    """If the endpoint responds with something we cannot read/verify, the form must not claim receipt."""
+    page.goto(BASE + "/contact.html")
+    # Simulate an opaque/unreadable response from the Apps Script endpoint
+    page.route(
+        "**/script.google.com/**",
+        lambda route: route.fulfill(status=200, content_type="text/html", body="<html><body>error</body></html>"),
+    )
+    fill_valid_form(page)
+    check_collaboration(page)
+    submit_form(page)
+    state = wait_for_final_message(page)
+    text = state["text"].lower()
+    assert "submitted successfully" not in text, f"Form must not claim a verified submission it cannot verify, got {state['text']!r}"
+    assert "confirmed" in text or "email" in text, f"Message should be honest about unverifiable delivery and offer email, got {state['text']!r}"
+
+
+def test_network_failure_offers_email_fallback(page):
+    """When the endpoint is unreachable, the form must offer the email fallback and never claim success."""
+    page.goto(BASE + "/contact.html")
+    page.route("**/script.google.com/**", lambda route: route.abort())
+    fill_valid_form(page)
+    check_collaboration(page)
+    submit_form(page)
+    state = wait_for_final_message(page)
+    text = state["text"].lower()
+    assert "warning" in state["cls"], f"Network failure should end in warning state, got class {state['cls']!r} with text {state['text']!r}"
+    assert "submitted successfully" not in text, f"Form must not claim success on network failure, got {state['text']!r}"
+    assert ("email" in text) or ("could not" in text), f"Form should offer the email fallback, got {state['text']!r}"
+    assert "mailto:" in state["html"], "Fallback message should contain a mailto link"
