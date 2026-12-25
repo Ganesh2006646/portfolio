@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  const prefersReducedMotionWork = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const CASE_STUDIES = {
     riceagent: {
       title: 'RiceAgent Pro (v8.0.0) — #01 Personal Flagship',
@@ -139,11 +142,12 @@
   };
 
   let activeCategory = 'all';
+  let activeContext = 'all';
   let searchQuery = '';
   let lastFocusedTrigger = null;
 
   function initWork() {
-    const filterTabs = Array.from(document.querySelectorAll('.work-filter-tab'));
+    const filterTabs = Array.from(document.querySelectorAll('.work-filter-tab[data-category]'));
     const searchInput = document.getElementById('workSearchInput');
     const statusEl = document.getElementById('workResultsStatus');
     const flagshipItems = Array.from(document.querySelectorAll('#workList .work-item'));
@@ -154,13 +158,14 @@
 
     function applyFilterAndSearch() {
       const q = searchQuery.trim().toLowerCase();
-      const hasConstraint = activeCategory !== 'all' || q.length > 0;
+      const hasConstraint = activeCategory !== 'all' || activeContext !== 'all' || q.length > 0;
 
       let flagshipVisible = 0;
       flagshipItems.forEach((item) => {
         const cat = item.dataset.category || '';
+        const ctx = item.dataset.context || '';
         const text = (item.dataset.search || item.textContent || '').toLowerCase();
-        const show = (activeCategory === 'all' || cat === activeCategory) && (!q || text.includes(q));
+        const show = (activeCategory === 'all' || cat === activeCategory) && (activeContext === 'all' || ctx === activeContext) && (!q || text.includes(q));
         item.classList.toggle('is-hidden', !show);
         if (show) {
           item.classList.add('visible');
@@ -171,8 +176,9 @@
       let archiveVisible = 0;
       archiveItems.forEach((card) => {
         const cat = card.dataset.category || '';
+        const ctx = card.dataset.context || '';
         const text = (card.dataset.search || card.textContent || '').toLowerCase();
-        const show = (activeCategory === 'all' || cat === activeCategory) && (!q || text.includes(q));
+        const show = (activeCategory === 'all' || cat === activeCategory) && (activeContext === 'all' || ctx === activeContext) && (!q || text.includes(q));
         card.style.display = show ? 'flex' : 'none';
         if (show) archiveVisible++;
       });
@@ -214,6 +220,19 @@
       });
     });
 
+    const contextTabs = Array.from(document.querySelectorAll('.work-context-tab'));
+    contextTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeContext = tab.dataset.contextFilter || 'all';
+        contextTabs.forEach((t) => {
+          const isMatch = t === tab;
+          t.classList.toggle('active', isMatch);
+          t.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+        applyFilterAndSearch();
+      });
+    });
+
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value || '';
@@ -236,9 +255,10 @@
           userExpandedArchive = true;
           applyFilterAndSearch();
         }
+        const reduced = prefersReducedMotionWork();
         setTimeout(() => {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 250);
+          targetEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        }, reduced ? 0 : 250);
       }
     }
 
@@ -250,10 +270,12 @@
     const titleEl = document.getElementById('workModalTitle');
     const badgeEl = document.getElementById('workModalBadge');
     const bodyEl = document.getElementById('workModalBody');
+    const main = document.getElementById('main');
 
     function closeModal() {
       if (!backdrop) return;
       backdrop.hidden = true;
+      if (main) main.removeAttribute('inert');
       document.body.style.overflow = '';
       if (lastFocusedTrigger) {
         lastFocusedTrigger.focus();
@@ -305,9 +327,32 @@
       }
 
       backdrop.hidden = false;
+      if (main) main.setAttribute('inert', 'true');
       document.body.style.overflow = 'hidden';
       if (closeBtn) closeBtn.focus();
     }
+
+    // Focus trap: keep Tab cycling inside the modal dialog while open
+    backdrop.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        const focusable = backdrop.querySelectorAll(
+          'a[href], button, [tabindex]:not([tabindex="-1"])'
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    });
 
     document.querySelectorAll('[data-case-study]').forEach((btn) => {
       btn.addEventListener('click', () => openModal(btn.dataset.caseStudy, btn));

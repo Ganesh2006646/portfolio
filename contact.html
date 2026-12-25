@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0A0A0A">
   <title>Contact — Ganesh Giridhar</title>
   <meta name="description" content="Get in touch with Kankatala Ganesh Giridhar for AI engineering, product development, and collaboration opportunities.">
+  <link rel="canonical" href="https://brandofganesh.vercel.app/contact.html">
   <meta property="og:title" content="Contact — Ganesh Giridhar">
   <meta property="og:description" content="Get in touch for AI engineering, product development, and collaboration.">
   <meta property="og:type" content="website">
@@ -13,8 +14,32 @@
   <link rel="icon" type="image/png" href="assets/images/kg2-logo.png">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/chatbot-widget.css">
+  <link rel="stylesheet" href="css/twin-chip.css">
   <!-- Source Code Shield -->
   <script src="js/shield.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://brandofganesh.vercel.app/#person",
+  "name": "Kankatala Ganesh Giridhar",
+  "alternateName": "Ganesh Giridhar",
+  "url": "https://brandofganesh.vercel.app/",
+  "jobTitle": "AI Systems Engineer & Product Builder",
+  "email": "mailto:kankatalaganeshgiridhar@gmail.com",
+  "sameAs": [
+    "https://www.linkedin.com/in/kankatala-ganesh-giridhar-071876322",
+    "https://github.com/Ganesh2006646"
+  ],
+  "knowsAbout": [
+    "Multi-agent AI systems",
+    "RAG pipelines",
+    "Full-stack development",
+    "Applied machine learning",
+    "Embedded firmware (STM32)"
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -89,6 +114,34 @@
   </header>
 
   <main id="main" class="contact-page">
+    <!-- Print-only resume (hidden on screen; see @media print in css/styles.css) -->
+    <section class="print-resume" aria-hidden="true">
+      <h1>Kankatala Ganesh Giridhar</h1>
+      <p class="print-resume-role">AI Systems Engineer &amp; Product Builder</p>
+      <p class="print-resume-contact">
+        kankatalaganeshgiridhar@gmail.com ·
+        <a href="https://www.linkedin.com/in/kankatala-ganesh-giridhar-071876322">linkedin.com/in/kankatala-ganesh-giridhar-071876322</a> ·
+        <a href="https://github.com/Ganesh2006646">github.com/Ganesh2006646</a> ·
+        brandofganesh.vercel.app
+      </p>
+      <h2>Summary</h2>
+      <p>AI engineering, product development, and collaboration — production RAG systems,
+      offline-first mobile backends, competition-winning agent evaluations, and ML/BI research,
+      shipped as live deployments and measurable prototypes.</p>
+      <h2>Selected Builds</h2>
+      <ul>
+        <li><strong>RiceAgent Pro</strong> — Offline-first wholesale logistics app (Flutter, Drift SQLite); 150+ wholesalers, 120-quintal lorry dispatches.</li>
+        <li><strong>PralayNetra · HydroShield</strong> — SIH 2026 dam-break flood modelling &amp; GIS evacuation (React 19, Leaflet, SPH + Delft3D).</li>
+        <li><strong>Sutradhara</strong> — Multi-agent account orchestrator (Node.js, Azure AI Search, RAG); 100% pass across 8 eval scenarios.</li>
+        <li><strong>Serverless RAG Digital Twin</strong> — Live portfolio AI core (Python, Gemini 2.5 Flash, SSE hybrid RAG); 399 chunks, 109-entity graph.</li>
+        <li><strong>Flip Wars</strong> — Minimax + Alpha-Beta playable web chess engine with Zobrist hashing AI Brain Scanner.</li>
+        <li><strong>WiFi Indoor Localization</strong> — Applied ML on 19,937 UJIndoorLoc samples; R² = 0.9966, F1 = 0.9937.</li>
+      </ul>
+      <h2>Core Skills</h2>
+      <p>Python · TypeScript / Next.js · React · Node.js / Express · FastAPI &amp; Django ·
+      PostgreSQL &amp; SQLite (Drift) · RAG / LLM evaluation · Flutter · Docker · STM32 bare-metal C</p>
+    </section>
+
     <!-- Contact Hero -->
     <section class="contact-hero">
       <span class="section-label reveal">Get in Touch</span>
@@ -114,7 +167,7 @@
           </svg>
         </button>
       </div>
-      <form id="contactForm" class="contact-form">
+      <form id="contactForm" class="contact-form" novalidate>
         <!-- Anti-spam honeypot (still useful to keep) -->
         <div class="hp-field" aria-hidden="true">
           <label>Don't fill this out: <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
@@ -167,6 +220,7 @@
                 <label for="collab-opensource">Open Source</label>
               </div>
             </div>
+            <p class="field-error" id="collab-error" hidden>Please select a type of collaboration.</p>
           </fieldset>
         </div>
 
@@ -183,7 +237,7 @@
               <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
-          <div class="form-message" id="formMessage"></div>
+          <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
         </div>
       </form>
     </div>
@@ -233,15 +287,17 @@
   </footer>
 
   <!-- GSAP + SplitType CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/split-type"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" integrity="sha384-wQImCCD/id1jPTwSloatzKlEpnEAQ5aH8H2Ud27FnNcJ1lf2+hB75ctoWnWxyD8X" crossorigin="anonymous"></script>
 
   <script src="js/main.js"></script>
   <script src="js/kinetic-text.js"></script>
 
   <!-- RAG Chatbot Widget -->
   <script src="js/chatbot-widget.js"></script>
+  <button type="button" id="twinChip" class="twin-chip" aria-label="Ask Ganesh's AI twin" aria-haspopup="dialog" aria-controls="ragChatPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.9 2.6L22 18.5l-2.1.9L19 22l-.9-2.6-2.1-.9 2.1-.9z"/></svg>Ask AI Twin</button>
+  <script src="js/twin-chip.js"></script>
 
   <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>

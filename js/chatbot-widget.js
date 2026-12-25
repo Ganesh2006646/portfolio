@@ -713,6 +713,7 @@
   function openChat() {
     isOpen = true;
     triggerBtn.classList.add('hidden');
+    triggerBtn.setAttribute('aria-expanded', 'true');
     panel.style.display = 'flex';
     panel.classList.remove('closing');
     panel.style.animation = 'none';
@@ -762,6 +763,9 @@
       panel.style.display = 'none';
       panel.classList.remove('closing');
       triggerBtn.classList.remove('hidden');
+      triggerBtn.setAttribute('aria-expanded', 'false');
+      // Restore focus to the trigger so keyboard users are not dropped
+      try { triggerBtn.focus(); } catch (_) {}
     }, 280);
   }
 
@@ -770,6 +774,8 @@
     // --- Trigger Button ---
     triggerBtn = createEl('button', 'rag-chat-trigger');
     triggerBtn.setAttribute('aria-label', 'Open AI Chat');
+    triggerBtn.setAttribute('aria-expanded', 'false');
+    triggerBtn.setAttribute('aria-controls', 'ragChatPanel');
     triggerBtn.innerHTML =
       '<div class="rag-aura"></div>' +
       '<div class="rag-orbit-ring"></div>' +
@@ -781,13 +787,18 @@
     // --- Chat Panel ---
     panel = createEl('div', 'rag-chat-panel');
     panel.style.display = 'none';
+    /* Accessible dialog semantics */
+    panel.id = 'ragChatPanel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-labelledby', 'ragChatTitle');
 
     // Header — minimal and clean
     const header = createEl('div', 'rag-chat-header');
     header.innerHTML =
       '<div class="rag-chat-header-left">' +
       '<div class="rag-header-sparkle">' + ICONS.sparkle + '</div>' +
-      '<span class="rag-header-title">Ask Ganesh\'s AI</span>' +
+      '<span class="rag-header-title" id="ragChatTitle">Ask Ganesh\'s AI</span>' +
       '</div>';
 
     const headerActions = createEl('div', 'rag-chat-header-actions');
@@ -816,11 +827,11 @@
       '<div class="rag-onboarding-form">' +
       '<div class="rag-onboarding-field">' +
       '<span class="rag-onboarding-icon">' + ICONS.user + '</span>' +
-      '<input type="text" class="rag-onboarding-input" id="rag-visitor-name" placeholder="Your name" autocomplete="off" />' +
+      '<input type="text" class="rag-onboarding-input" id="rag-visitor-name" placeholder="Your name" autocomplete="off" aria-label="Your name" />' +
       '</div>' +
       '<div class="rag-onboarding-field">' +
       '<span class="rag-onboarding-icon">' + ICONS.briefcase + '</span>' +
-      '<input type="text" class="rag-onboarding-input" id="rag-visitor-role" placeholder="Your role (e.g., Recruiter, Student, Developer)" autocomplete="off" />' +
+      '<input type="text" class="rag-onboarding-input" id="rag-visitor-role" placeholder="Your role (e.g., Recruiter, Student, Developer)" autocomplete="off" aria-label="Your role (for example, Recruiter, Student, Developer)" />' +
       '</div>' +
       '<button class="rag-onboarding-submit">Start Chatting</button>' +
       '<button class="rag-onboarding-skip">Skip</button>' +
@@ -892,6 +903,9 @@
     // --- Messages Container ---
     messagesContainer = createEl('div', 'rag-chat-messages');
     messagesContainer.style.display = 'none';
+    messagesContainer.setAttribute('role', 'log');
+    messagesContainer.setAttribute('aria-live', 'polite');
+    messagesContainer.setAttribute('aria-label', 'Chat conversation');
 
     // --- Input Area ---
     const inputArea = createEl('div', 'rag-chat-input-area');
@@ -902,6 +916,7 @@
     inputEl.type = 'text';
     inputEl.className = 'rag-chat-input';
     inputEl.placeholder = 'Ask me anything...';
+    inputEl.setAttribute('aria-label', 'Ask Ganesh\'s AI a question');
     inputEl.addEventListener('input', updateSendButton);
     inputEl.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey) {
@@ -955,8 +970,37 @@
       setTimeout(function () { handleSend(q); }, 120);
     };
 
+    /* Public API for the persistent twin chip (Task 10) */
+    window.GaneshTwinChat = {
+      open: openChat,
+      close: closeChat,
+      isOpen: function () { return isOpen; }
+    };
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && isOpen) closeChat();
+    });
+
+    // Focus trap: while the modal panel is open, Tab cycles inside it only
+    panel.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || !isOpen) return;
+      const focusable = panel.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
   }
 

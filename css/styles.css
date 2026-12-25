@@ -1034,7 +1034,7 @@ ol {
 /* Bento Grid Layout */
 .about-bento {
   display: grid;
-  grid-template-columns: 1fr 1.6fr 0.8fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.8fr);
   grid-template-rows: auto auto;
   grid-template-areas:
     "img  bio   stats"
@@ -1045,6 +1045,14 @@ ol {
 }
 
 /* --- Cell 1: Image --- */
+.about-bento > * {
+  min-width: 0;
+}
+
+.bento-image img {
+  max-width: 100%;
+}
+
 .bento-image {
   grid-area: img;
   position: relative;
@@ -1314,7 +1322,7 @@ ol {
 /* Responsive */
 @media (max-width: 900px) {
   .about-bento {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
       "img   bio"
       "stats stats"
@@ -1333,7 +1341,7 @@ ol {
 
 @media (max-width: 600px) {
   .about-bento {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "img"
       "bio"
@@ -1345,7 +1353,8 @@ ol {
 
   .bento-image {
     min-height: 300px;
-    aspect-ratio: 4/3;
+    aspect-ratio: auto;
+    width: 100%;
   }
 
   .bento-stats {
@@ -2977,6 +2986,23 @@ a.recognition-badge:hover {
   color: #ffffff;
 }
 
+.work-context-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.work-context-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #5B21B6;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 0.25rem;
+}
+
 .work-search-wrap {
   position: relative;
   min-width: 240px;
@@ -3173,7 +3199,7 @@ a.recognition-badge:hover {
 
 .work-archive-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
@@ -4325,7 +4351,12 @@ body.work-theme input:focus-visible {
   }
 
   .marquee {
-    animation: none;
+    animation: none !important;
+  }
+
+  .rag-chat-panel,
+  .rag-chat-trigger {
+    animation-duration: 0.01ms !important;
   }
 
   .loader {
@@ -4404,6 +4435,17 @@ body.work-theme input:focus-visible {
 
 .form-message a:hover {
   opacity: 0.85;
+}
+
+.field-error {
+  color: #ef4444;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0.75rem;
+}
+
+.collab-fieldset[aria-invalid="true"] .collab-radio label {
+  border-color: rgba(239, 68, 68, 0.5);
 }
 
 /* ---------- Collaboration Radio Inputs ---------- */
@@ -4948,4 +4990,107 @@ body.entry-ready .hero-actions {
 .work-page-subtitle {
   justify-content: center;
   padding-right: 0;
+}
+
+
+/* ---------- Print Resume (Task 11) ---------- */
+.print-resume {
+  display: none;
+}
+
+@media print {
+  /* Hide all app chrome and the interactive contact page */
+  header,
+  footer,
+  .loader,
+  #pageTransition,
+  .cursor,
+  .cursor-dot,
+  .noise-overlay,
+  .rag-chat-trigger,
+  .rag-chat-panel,
+  .twin-chip,
+  .mobile-menu,
+  .work-modal-backdrop {
+    display: none !important;
+  }
+
+  main > *:not(.print-resume) {
+    display: none !important;
+  }
+
+  /* Shield watermark (js/shield.js) would duplicate the resume header */
+  body::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    cursor: auto !important;
+  }
+
+  .print-resume {
+    display: block !important;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0;
+    color: #111111;
+    background: #ffffff;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 11.5pt;
+    line-height: 1.45;
+  }
+
+  .print-resume h1 {
+    font-family: var(--font-display), sans-serif;
+    font-size: 22pt;
+    margin: 0 0 0.15rem;
+    color: #111111;
+  }
+
+  .print-resume-role {
+    font-size: 12.5pt;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+    color: #333333;
+  }
+
+  .print-resume-contact {
+    font-size: 9.5pt;
+    margin: 0 0 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid #111111;
+    overflow-wrap: break-word;
+  }
+
+  .print-resume h2 {
+    font-size: 13pt;
+    margin: 1rem 0 0.35rem;
+    color: #111111;
+  }
+
+  .print-resume p {
+    margin: 0 0 0.5rem;
+  }
+
+  .print-resume ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  .print-resume li {
+    margin-bottom: 0.3rem;
+  }
+
+  .print-resume a {
+    color: #111111;
+    text-decoration: none;
+  }
+
+  @page {
+    margin: 14mm;
+  }
 }
