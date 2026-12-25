@@ -30,7 +30,7 @@ This is not a basic static site. It is a full-stack production application combi
 
 | Feature | Details |
 |---|---|
-| 🤖 **AI Digital Twin** | Gemini 2.5 Flash hybrid RAG chatbot with streaming SSE, `kb_updates.json` + 399-chunk vector store, conversational memory |
+| 🤖 **AI Digital Twin** | Gemini 2.5 Flash hybrid RAG chatbot with streaming SSE, conversational memory, accessible dialog semantics, and a persistent **Ask AI Twin** chip on every page |
 | 🎬 **Cinematic UX** | Multi-panel page transitions, WebGL hero, comet cursor, kinetic typography |
 | 🔮 **3D Tech Stack** | Three.js 20-sphere interactive physics arsenal with domain filtering and live project inspector |
 | ⚡ **Zero Build Step** | Pure HTML/CSS/Vanilla JS frontend — no bundler, no framework |
@@ -118,13 +118,25 @@ The chatbot is backed by a curated personal knowledge base across **15 categorie
 | Upskilling | Certifications and competitive programming (LeetCode, CodeChef) |
 
 ### Work — `work.html`
-26 verified builds (14 flagship spotlight + 12 extended archive) with domain filter tabs, live search, Case Study deep-dive modal, and one-click AI Twin prompts.
+26 verified builds (14 flagship spotlight + 12 extended archive) with:
+
+- Domain filters for AI, Full-Stack, Research, and Systems
+- Context filters for Competition, Live/Production, Research/Coursework, and Independent builds
+- Live project search that intersects cleanly with both filter axes
+- Accessible Case Study deep-dive modal with focus containment and Escape/focus restoration
+- One-click AI Twin prompts for individual projects
 
 ### Journey — `journey.html`
-Interactive 6-chapter GSAP presentation deck with sticky chapter scrubber rail tracing MPC origins, Live-in-Labs® Team TRIVOK fieldwork, applied ML & BI, national hackathons, production scale, and The Linear Paradigm.
+Interactive 6-chapter GSAP presentation deck with a mobile-safe, sticky chapter scrubber rail tracing MPC origins, Live-in-Labs® Team TRIVOK fieldwork, applied ML & BI, national hackathons, production scale, and The Linear Paradigm.
 
 ### Contact — `contact.html`
-Collaboration-intent radio selectors + Google Sheets logging via iframe POST (CORS-bypassed) + auto-generated `mailto:` fallback.
+- Collaboration-intent radio selectors
+- Accessible live-region submission feedback
+- Announced/focused validation errors
+- Google Sheets logging via iframe POST (CORS-bypassed)
+- Success only when a positive server response is verifiable
+- Email/`mailto:` fallback when delivery cannot be confirmed
+- Print-only one-page resume export
 
 ---
 
@@ -153,7 +165,9 @@ portfolio/
 ├── journey.html                # Interactive personal presentation deck
 ├── contact.html                # Collaboration form + Google Sheets logging
 ├── vercel.json                 # Vercel deployment config
-├── package.json                # Dependencies (@google/generative-ai)
+├── package.json                # Pinned frontend versions + lint/test gate scripts
+├── .eslintrc.json              # JavaScript lint contract
+├── scripts/quality_gate.py     # ESLint + pytest/Playwright + console-sweep gate
 ├── robots.txt                  # SEO crawler directives
 ├── sitemap.xml                 # XML sitemap (4 URLs)
 │
@@ -163,14 +177,17 @@ portfolio/
 │   └── log-visitor.js          # Visitor lead logging to Google Sheets
 │
 ├── css/
-│   ├── styles.css              # Monolithic portfolio design system (~83 KB)
+│   ├── styles.css              # Portfolio design system + responsive/print rules
 │   ├── deck.css                # Personal deck presentation styles
-│   └── chatbot-widget.css      # Chatbot panel + markdown renderer styles
+│   ├── chatbot-widget.css      # Chatbot panel + markdown renderer styles
+│   └── twin-chip.css           # Persistent Ask AI Twin chip
 │
 ├── js/
-│   ├── main.js                 # Core orchestrator — cursor, loader, nav, scroll, forms (~720 LOC)
-│   ├── chatbot-widget.js       # AI chatbot widget with SSE streaming + markdown
-│   ├── techstack.js            # Three.js 3D physics sphere simulation (~578 LOC)
+│   ├── main.js                 # Core orchestrator — cursor, loader, nav, scroll, forms
+│   ├── chatbot-widget.js       # AI chatbot widget with SSE streaming + accessible dialog UI
+│   ├── twin-chip.js            # Persistent AI twin prompt chip
+│   ├── work.js                 # Project filters, archive, deep links, and case-study modal
+│   ├── techstack.js            # Three.js 3D physics sphere simulation
 │   ├── hero-bg.js              # WebGL hero particle background
 │   ├── kinetic-text.js         # GSAP + SplitType kinetic typography engine
 │   ├── journey-deck.js         # Interactive presentation deck logic
@@ -232,6 +249,30 @@ vercel dev
 python -m http.server 5500
 # Open http://localhost:5500
 ```
+
+---
+
+## ✅ Quality & Verification
+
+The repository includes a real Playwright/pytest browser suite plus ESLint and console-sweep gates:
+
+```bash
+npm run lint
+npm run test:e2e
+npm run test:a11y
+npm run gate
+```
+
+The full gate starts a temporary local server, runs the complete browser suite, and checks all four pages for runtime console/page errors.
+
+## ♿ Accessibility & Resilience
+
+- Mobile menu and Work modal use `inert`, focus traps, Escape handling, and trigger-focus restoration
+- AI chat panel exposes dialog/modal semantics, live-region responses, labelled inputs, and focus restoration
+- Reduced-motion mode removes or disables navigation delays and decorative animation
+- Layout guards cover 320–390px mobile widths and safe-area-aware controls
+- Contact form validation is announced through a live region and moves focus to the first invalid field
+- Print mode exposes a dedicated one-page resume and hides navigation/chat controls
 
 ---
 
