@@ -7,12 +7,16 @@
     "lint": "node node_modules/eslint/bin/eslint.js js/main.js js/work.js js/chatbot-widget.js js/twin-chip.js",
     "test:e2e": "python -m pytest tests/test_portfolio.py -q",
     "test:a11y": "python -m pytest tests/test_portfolio.py -q -k \"mobile_menu or work_modal or chat_panel or chat_trigger or chat_focus or live_region or collaboration or unreadable or network_failure or reduced_motion or twin_chip or print\"",
-    "gate": "python scripts/quality_gate.py"
+    "gate": "python scripts/quality_gate.py",
+    "test:api": "node --test tests/test_chat_runtime.cjs"
   },
   "devDependencies": {
     "eslint": "8.57.1",
     "gsap": "3.12.5",
     "split-type": "0.3.4",
     "three": "0.128.0"
+  },
+  "dependencies": {
+    "@google/generative-ai": "0.24.1"
   }
 }
